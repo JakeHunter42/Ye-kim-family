@@ -196,7 +196,7 @@ function renderReminderMonths(){
 $('reminderPrevYear').addEventListener('click',()=>{reminderYear--;renderReminderMonths();renderReminders()});
 $('reminderNextYear').addEventListener('click',()=>{reminderYear++;renderReminderMonths();renderReminders()});
 $('toggleCompletedReminders').addEventListener('click',()=>{reminderHideDone=!reminderHideDone;localStorage.setItem('family-reminder-hide-done',JSON.stringify(reminderHideDone));renderReminderMonths();renderReminders()});
-$('openReminderWriter').addEventListener('click',()=>{if(!loggedIn){$('loginModal').classList.add('show');return}reminderWriterOpen=true;renderReminderMonths();$('reminderText').focus()});
+$('openReminderWriter').addEventListener('click',()=>{if(!loggedIn){$('loginModal').classList.add('show');return}reminderWriterOpen=true;$('reminderDate').value=dateToday();renderReminderMonths();$('reminderText').focus()});
 $('cancelReminder').addEventListener('click',()=>{reminderWriterOpen=false;$('reminderText').value='';$('reminderDate').value='';renderReminderMonths()});
 function renderPreview(){
  const target=$('reminderPreview');target.replaceChildren();
