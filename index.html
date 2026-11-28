@@ -166,6 +166,12 @@ $('sections').addEventListener('click',e=>{
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dateToday(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function fmtDate(date){if(!date)return '날짜 미지정';if(date===dateToday())return '오늘';if(date<dateToday())return '지난 날짜 · '+date;return date}
+function dDayLabel(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';
+ const today=dateToday().split('-').map(Number),target=date.split('-').map(Number);
+ const diff=Math.round((Date.UTC(target[0],target[1]-1,target[2])-Date.UTC(today[0],today[1]-1,today[2]))/86400000);
+ return diff===0?'D-day':diff>0?'D-'+diff:'D+'+Math.abs(diff);
+}
 function status(s,kind=''){$('topStatus').textContent=s;$('topStatus').className='status '+kind}
 function message(s){$('authError').textContent=s||'';if(s){$('loginModal').classList.add('show')}}
 function errText(e){const c=e?.code||'';if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(c))return '이메일 또는 비밀번호를 확인해 주세요.';if(c==='permission-denied')return 'Firestore 접근 권한이 없습니다. 가족 계정 UID와 Rules를 확인해 주세요.';return '오류: '+(c||e?.message||'알 수 없음')}
@@ -230,7 +236,7 @@ function renderPreview(){
  if(!loggedIn||!pending.length){target.textContent=!loggedIn?'🔐 로그인하면 가족 알림을 확인할 수 있어요':'향후 3개월 이내 예정된 알림이 없어요';}
  else for(const x of pending){
   const row=document.createElement('div');row.className='preview-line';
-  const date=document.createElement('span');date.className='preview-date';date.textContent=x.date?'📅 '+fmtDate(x.date):'📝 메모';
+  const date=document.createElement('span');date.className='preview-date';date.textContent=x.date?'📅 '+fmtDate(x.date)+' · '+dDayLabel(x.date):'📝 메모';
   const text=document.createElement('span');text.className='preview-message';text.textContent=x.text;
   row.append(date,text);target.append(row);
  }
@@ -252,7 +258,7 @@ function renderReminders(){
  for(const x of sorted){
   const row=document.createElement('div');row.className='reminder'+(x.done?' done':'');
   const urgent=x.date&&!x.done&&x.date<=dateToday();
-  row.innerHTML=`<input type="checkbox" ${x.done?'checked':''} aria-label="${esc(x.text)} 완료"><span class="itemtext">${esc(x.text)}<span class="datepill ${urgent?'urgent':''}">${esc(fmtDate(x.date))}</span></span>${admin?`<span class="edit-tools"><button class="mini" data-act="reminder-edit" data-id="${esc(x.id)}" aria-label="알림 수정">✎</button><button class="mini" data-act="reminder-del" data-id="${esc(x.id)}" aria-label="알림 삭제">×</button></span>`:''}`;
+  row.innerHTML=`<input type="checkbox" ${x.done?'checked':''} aria-label="${esc(x.text)} 완료"><span class="itemtext">${esc(x.text)}<span class="datepill ${urgent?'urgent':''}">${esc(fmtDate(x.date))}${x.date?` · ${esc(dDayLabel(x.date))}`:''} </span></span>${admin?`<span class="edit-tools"><button class="mini" data-act="reminder-edit" data-id="${esc(x.id)}" aria-label="알림 수정">✎</button><button class="mini" data-act="reminder-del" data-id="${esc(x.id)}" aria-label="알림 삭제">×</button></span>`:''}`;
   row.querySelector('input').addEventListener('change',ev=>safe(()=>window.familyApi.update('reminders',x.id,{done:ev.target.checked})));
   target.append(row);
  }
