@@ -28,7 +28,7 @@ function noticeAuthorFromLogin(){
 }
 const $=id=>document.getElementById(id);const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let selected=null,fullView=readLocal('family-v3-full-view',false),admin=false,loggedIn=false,checks=[],reminders=[],schedule=[],extraItems=[],customSections=[],hiddenSections=[],sectionOrder=['reminders','schedule','checklist'];
-let reminderHideDone=readLocal('family-reminder-hide-done',false),reminderYear=new Date().getFullYear(),reminderMonth=null,reminderWriterOpen=false;
+let reminderHideDone=readLocal('family-reminder-hide-done',false),reminderYear=new Date().getFullYear(),reminderMonth=new Date().getMonth()+1,reminderWriterOpen=false;
 const opened=readLocal('family-v3-expanded',{});
 const defaultMeta={
  reminders:{icon:'📌',title:'알림장',description:'중요한 일정과 메모를 가족과 공유해요.'},
@@ -217,8 +217,17 @@ $('openReminderWriter').addEventListener('click',()=>{if(!loggedIn){$('loginModa
 $('cancelReminder').addEventListener('click',()=>{reminderWriterOpen=false;$('reminderText').value='';$('reminderDate').value='';renderReminderMonths()});
 function renderPreview(){
  const target=$('reminderPreview');target.replaceChildren();
- const pending=reminders.filter(x=>!x.done).sort(reminderSort).slice(0,3);
- if(!loggedIn||!pending.length){target.textContent=!loggedIn?'🔐 로그인하면 가족 알림을 확인할 수 있어요':'예정된 알림이 없어요';}
+ const today=dateToday();
+ const endDate=new Date();
+ endDate.setHours(12,0,0,0);
+ const endDay=endDate.getDate();
+ endDate.setDate(1);
+ endDate.setMonth(endDate.getMonth()+3);
+ const lastDay=new Date(endDate.getFullYear(),endDate.getMonth()+1,0).getDate();
+ endDate.setDate(Math.min(endDay,lastDay));
+ const limit=[endDate.getFullYear(),String(endDate.getMonth()+1).padStart(2,'0'),String(endDate.getDate()).padStart(2,'0')].join('-');
+ const pending=reminders.filter(x=>!x.done&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')&&x.date>=today&&x.date<=limit).sort(reminderSort).slice(0,3);
+ if(!loggedIn||!pending.length){target.textContent=!loggedIn?'🔐 로그인하면 가족 알림을 확인할 수 있어요':'향후 3개월 이내 예정된 알림이 없어요';}
  else for(const x of pending){
   const row=document.createElement('div');row.className='preview-line';
   const date=document.createElement('span');date.className='preview-date';date.textContent=x.date?'📅 '+fmtDate(x.date):'📝 메모';
