@@ -95,7 +95,7 @@ function renderExtras(){
   const wrap=p.querySelector('.extra-items');wrap.replaceChildren();
   const form=p.querySelector('[data-extra-form]');
   const previousDraft=form.querySelector('[name="noticeText"]')?.value||'';
-  let openButton=p.querySelector('[data-notice-open]');
+  let openButton=p.querySelector('.notice-write-open');
   if(notice){
    if(!openButton){openButton=document.createElement('div');openButton.className='notice-write-open';openButton.innerHTML='<button type="button" class="softbtn" data-notice-open="'+esc(id)+'">✎ 작성하기</button>';form.before(openButton)}
    openButton.classList.toggle('hidden',noticeEditorOpen.has(id)||!loggedIn);
