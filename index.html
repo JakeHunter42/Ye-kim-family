@@ -26,7 +26,6 @@ function noticeAuthorFromLogin(){
  if(local==='cathykim.kor')return '규연(엄마)';
  return '';
 }
-const defaultRows=[['05:30','hae','기상','⏰'],['05:30','mom','기상','⏰'],['07:00','jun','샤워','🚿'],['07:30','hae','밥','🍚'],['07:30','mom','출근 준비','💼'],['07:30','jun','밥','🍚'],['08:50','hae','등원','🏫'],['08:50','jun','등원','🏫'],['16:00','mom','퇴근','👜'],['16:30','hae','하원','🏡'],['16:30','mom','하원','🏡'],['17:30','hae','저녁','🍽️'],['17:30','mom','저녁','🍽️'],['18:30','hae','목욕','🛁'],['18:30','mom','목욕','🛁'],['19:00','hae','취침','🌙']];
 const $=id=>document.getElementById(id);const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let selected=null,fullView=readLocal('family-v3-full-view',false),admin=false,loggedIn=false,checks=[],reminders=[],schedule=[],extraItems=[],customSections=[],hiddenSections=[],sectionOrder=['reminders','schedule','checklist'];
 let reminderHideDone=readLocal('family-reminder-hide-done',false),reminderYear=new Date().getFullYear(),reminderMonth=null,reminderWriterOpen=false;
@@ -262,7 +261,7 @@ syncCustomPanels();setSections();renderAll();setInterval(()=>{renderSchedule();r
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,writeBatch,serverTimestamp,runTransaction,setDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,writeBatch,serverTimestamp,setDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 const firebaseConfig = {
   apiKey: 'AIzaSyBwRRz10GHy5qgsveVqiclMC8-tlo3KiqQ',
   authDomain: 'ye-kim-family.firebaseapp.com',
@@ -275,7 +274,7 @@ const firebaseConfig = {
 };
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const ref={checklist:collection(db,'family_shared','main','checklist'),reminders:collection(db,'family_shared','main','reminders'),schedule:collection(db,'family_shared','main','schedule'),extra:collection(db,'family_shared','main','extra_items')};
-const layoutRef=doc(db,'family_shared','main','settings','layout'),scheduleInitRef=doc(db,'family_shared','main','settings','schedule-init');
+const layoutRef=doc(db,'family_shared','main','settings','layout');
 let unsub=[];
 window.familyApi={
  update:(kind,id,changes)=>updateDoc(doc(ref[kind],id),changes),
@@ -306,7 +305,6 @@ window.familyApi={
 };
 async function updateLayout(order){return setDoc(layoutRef,{sections:order},{merge:true})}
 async function swapSchedule(a,b){/* adjacent items can also have different times: swap their displayed positions by swapping time and order */const batch=writeBatch(db);batch.update(doc(ref.schedule,a.id),{time:b.time,order:b.order??0});batch.update(doc(ref.schedule,b.id),{time:a.time,order:a.order??0});await batch.commit()}
-async function seedSchedule(){await runTransaction(db,async tx=>{const marker=await tx.get(scheduleInitRef);if(marker.exists())return;defaultRows.forEach((x,i)=>{tx.set(doc(ref.schedule,'initial-'+String(i).padStart(3,'0')),{time:x[0],owner:x[1],label:x[2],emoji:x[3],order:i,createdAt:serverTimestamp()})});tx.set(scheduleInitRef,{initialized:true})})}
 function cleanup(){noticeEditorOpen.clear();for(const stop of unsub)stop();unsub=[];checks=[];reminders=[];schedule=[];extraItems=[];loggedIn=false;setAdmin(false);renderAll()}
 function connect(){
  for(const kind of ['checklist','reminders','schedule','extra']){
@@ -336,7 +334,7 @@ function connect(){
   syncCustomPanels();setSections();renderMeta();renderAll();
  },e=>message(errText(e))));
 }
-onAuthStateChanged(auth,user=>{cleanup();window.familySignedInEmail=user?.email||'';if(user){loggedIn=true;$('loginForm').classList.add('hidden');$('loggedIn').classList.remove('hidden');$('signedInAs').textContent=user.email+' 계정으로 로그인됨';$('authMessage').textContent='준비물·알림장·일정이 가족에게 실시간 공유돼요.';$('loginOpen').textContent='●';$('loginOpen').title='계정';status('연결 중');connect();safe(seedSchedule)}else{$('loginForm').classList.remove('hidden');$('loggedIn').classList.add('hidden');$('loginOpen').textContent='👤';status('로그인 필요');$('authMessage').textContent='준휘·규연의 Firebase 계정으로 로그인해 주세요.'}renderAll()},e=>{status('로그인 오류','error');message(errText(e))});
+onAuthStateChanged(auth,user=>{cleanup();window.familySignedInEmail=user?.email||'';if(user){loggedIn=true;$('loginForm').classList.add('hidden');$('loggedIn').classList.remove('hidden');$('signedInAs').textContent=user.email+' 계정으로 로그인됨';$('authMessage').textContent='준비물·알림장·일정이 가족에게 실시간 공유돼요.';$('loginOpen').textContent='●';$('loginOpen').title='계정';status('연결 중');connect()}else{$('loginForm').classList.remove('hidden');$('loggedIn').classList.add('hidden');$('loginOpen').textContent='👤';status('로그인 필요');$('authMessage').textContent='준휘·규연의 Firebase 계정으로 로그인해 주세요.'}renderAll()},e=>{status('로그인 오류','error');message(errText(e))});
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();const b=$('loginForm').querySelector('button');b.disabled=true;safe(async()=>{await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);$('loginPassword').value='';$('loginModal').classList.remove('show')}).finally(()=>{b.disabled=false})});$('logoutBtn').addEventListener('click',()=>safe(()=>signOut(auth)));
 $('addForm').addEventListener('submit',e=>{e.preventDefault();if(!admin)return;const input=$('newItem'),name=input.value.trim().slice(0,60);if(!name)return;safe(async()=>{await addDoc(ref.checklist,{name,checked:false,createdAt:serverTimestamp()});input.value=''})});
 $('reminderForm').addEventListener('submit',e=>{e.preventDefault();if(!loggedIn)return;const text=$('reminderText').value.trim().slice(0,200),date=$('reminderDate').value;if(!text)return;const button=$('saveReminder');button.disabled=true;safe(async()=>{await addDoc(ref.reminders,{text,date,done:false,createdAt:serverTimestamp()});$('reminderText').value='';$('reminderDate').value='';reminderWriterOpen=false;renderReminderMonths()}).finally(()=>button.disabled=false)});
