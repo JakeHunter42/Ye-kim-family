@@ -88,7 +88,7 @@ $('scheduleSectionClose').addEventListener('click',()=>toggleSectionEditor(false
 $('scheduleSectionModal').addEventListener('click',e=>{if(e.target===$('scheduleSectionModal'))toggleSectionEditor(false)});
 $('scheduleSectionForm').addEventListener('submit',e=>{
  e.preventDefault();if(!admin||!loggedIn)return;
- const data={icon:$('scheduleSectionIcon').value.trim().slice(0,16),title:$('scheduleSectionTitle').value.trim().slice(0,40),description:$('scheduleSectionDescription').value.trim().slice(0,240)};if((!editorCreating&&isNotice(editorSection))||data.title.includes('공지사항'))data.kind='notice';
+ const data={icon:$('scheduleSectionIcon').value.trim().slice(0,16),title:$('scheduleSectionTitle').value.trim().slice(0,40),description:$('scheduleSectionDescription').value.trim().slice(0,240)};if((!editorCreating&&isHealth(editorSection))||(data.title.includes('해찬')&&data.title.includes('건강')))data.kind='health';else if((!editorCreating&&isNotice(editorSection))||data.title.includes('공지사항'))data.kind='notice';
  if(!data.title||!data.icon){$('scheduleSectionError').textContent='아이콘과 제목을 입력해 주세요.';return}
  const b=$('scheduleSectionSave');b.disabled=true;$('scheduleSectionError').textContent='';
  Promise.resolve().then(()=>editorCreating?window.familyApi.addSection(data):window.familyApi.saveSectionMeta(editorSection,data))
@@ -187,14 +187,20 @@ $('sections').addEventListener('submit',e=>{
 $('sections').addEventListener('click',e=>{
  const b=e.target.closest('[data-extra-act]');if(!b||!admin)return;
  const x=extraItems.find(x=>x.id===b.dataset.extraId);if(!x)return;
- if(b.dataset.extraAct==='edit'){const notice=isNotice(x.sectionId);const text=prompt(notice?'공지 내용 수정':'항목 수정',x.text);if(text?.trim())safe(()=>window.familyApi.updateExtra(x.id,{text:text.trim().slice(0,notice?1500:120)}))}
+ if(b.dataset.extraAct==='edit'){if(isHealth(x.sectionId)){
+ const date=prompt('기록 날짜 (YYYY-MM-DD)',healthDate(x));if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('날짜 형식을 확인하세요.');return}
+ const time=prompt('기록 시간 (HH:MM)',x.healthTime||healthNow().time);if(time===null)return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){alert('시간 형식을 확인하세요.');return}
+ const type=prompt('유형: '+healthTypes.join(', '),x.healthType||'기타');if(type===null)return;if(!healthTypes.includes(type)){alert('기록 유형을 선택하세요.');return}
+ const text=prompt('기록 내용',x.text);if(!text?.trim())return;const note=prompt('상세 메모 (선택)',x.healthNote||'');if(note===null)return;
+ safe(()=>window.familyApi.updateExtra(x.id,{healthDate:date,healthTime:time,healthType:type,text:text.trim().slice(0,180),healthNote:note.trim().slice(0,1000)}));
+ }else{const notice=isNotice(x.sectionId);const text=prompt(notice?'공지 내용 수정':'항목 수정',x.text);if(text?.trim())safe(()=>window.familyApi.updateExtra(x.id,{text:text.trim().slice(0,notice?1500:120)}))}}
  if(b.dataset.extraAct==='delete'&&confirm('이 항목을 삭제할까요?'))safe(()=>window.familyApi.deleteExtra(x.id));
 });
 $('sections').addEventListener('click',e=>{
  const b=e.target.closest('[data-remove-section]');if(!b||!admin||!loggedIn)return;
  const id=b.dataset.removeSection;
- if(isNotice(id)){
-  if(confirm('공지사항 섹션을 화면에서 숨길까요? 기존 공지글은 보존되며 관리 모드에서 복원할 수 있습니다.'))safe(()=>window.familyApi.setNoticeVisible(id,false));
+ if(isNotice(id)||isHealth(id)){
+  if(confirm('이 섹션을 숨길까요? 기존 기록은 보존되며 관리 모드에서 복원할 수 있습니다.'))safe(()=>window.familyApi.setNoticeVisible(id,false));
  }else if(confirm('이 섹션과 안에 있는 항목을 모두 삭제할까요? 복구할 수 없습니다.'))safe(()=>window.familyApi.removeSection(id));
 });
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -215,7 +221,7 @@ function safe(fn){return Promise.resolve().then(fn).catch(e=>{console.error(e);m
 function setSections(){const root=$('sections');for(const name of sectionOrder){const el=[...root.children].find(x=>x.dataset.section===name);if(el)root.append(el)}root.querySelectorAll('.panel').forEach(p=>{p.classList.toggle('open',!!opened[p.dataset.section]);p.classList.toggle('hidden',hiddenSections.includes(p.dataset.section));p.querySelector('.sectiontitle').setAttribute('aria-expanded',String(!!opened[p.dataset.section]))});renderRestoreButtons()}
 function renderRestoreButtons(){
  const el=$('restoreSections');el.replaceChildren();
- for(const id of ['reminders','checklist',...customSections.filter(id=>isNotice(id))]){
+ for(const id of ['reminders','checklist',...customSections.filter(id=>isNotice(id)||isHealth(id))]){
   if(!hiddenSections.includes(id))continue;
   const b=document.createElement('button');b.type='button';b.className='softbtn';
   if(id==='reminders'||id==='checklist')b.dataset.restoreCore=id;
@@ -333,7 +339,7 @@ window.familyApi={
  saveOrder:order=>updateLayout(order),
  setCoreVisible:(id,visible)=>{if(!['reminders','checklist'].includes(id))throw Error('Unsupported core section');return setDoc(layoutRef,{hiddenSections:visible?hiddenSections.filter(x=>x!==id):[...new Set([...hiddenSections,id])]},{merge:true})},
  setNoticeVisible:(id,visible)=>{
-  if(!customSections.includes(id)||!isNotice(id))throw Error('공지사항 섹션이 아닙니다.');
+  if(!customSections.includes(id)||(!isNotice(id)&&!isHealth(id)))throw Error('복원할 수 없는 섹션입니다.');
   return setDoc(layoutRef,{hiddenSections:visible?hiddenSections.filter(x=>x!==id):[...new Set([...hiddenSections,id])]},{merge:true});
  },
  saveSectionMeta:(id,data)=>setDoc(layoutRef,{sectionMeta:{[id]:data}},{merge:true}),
@@ -375,10 +381,10 @@ function connect(){
   if(v.scheduleSection&&typeof v.scheduleSection==='object')next.schedule={...next.schedule,...v.scheduleSection};
   if(v.sectionMeta&&typeof v.sectionMeta==='object')for(const [id,m] of Object.entries(v.sectionMeta)){
    if(m&&typeof m==='object'&&/^(reminders|schedule|checklist|extra-[a-zA-Z0-9_-]+)$/.test(id))
-    next[id]={icon:String(m.icon??'📝').slice(0,16),title:String(m.title??'새 섹션').slice(0,40),description:String(m.description??'').slice(0,240),kind:m.kind==='notice'?'notice':undefined};
+    next[id]={icon:String(m.icon??'📝').slice(0,16),title:String(m.title??'새 섹션').slice(0,40),description:String(m.description??'').slice(0,240),kind:m.kind==='health'?'health':m.kind==='notice'?'notice':undefined};
   }
   sectionMeta=next;
-  hiddenSections=Array.isArray(v.hiddenSections)?[...new Set(v.hiddenSections.filter(id=>id==='reminders'||id==='checklist'||(typeof id==='string'&&/^extra-[a-zA-Z0-9_-]+$/.test(id)&&isNotice(id))))]:[];
+  hiddenSections=Array.isArray(v.hiddenSections)?[...new Set(v.hiddenSections.filter(id=>id==='reminders'||id==='checklist'||(typeof id==='string'&&/^extra-[a-zA-Z0-9_-]+$/.test(id)&&(isNotice(id)||isHealth(id)))))]:[];
   customSections=Array.isArray(v.customSections)?[...new Set(v.customSections.filter(id=>typeof id==='string'&&/^extra-[a-zA-Z0-9_-]+$/.test(id)))]:[];
   const valid=['reminders','schedule','checklist',...customSections];
   const stored=Array.isArray(v.sections)?v.sections.filter(id=>valid.includes(id)):[];
