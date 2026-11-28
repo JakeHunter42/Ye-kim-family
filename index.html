@@ -343,8 +343,15 @@ function renderMealPrep(){
  for(const [key,label] of [['m','육류'],['t','두부·달걀'],['f','생선']]){const cell=document.createElement('div');cell.className='meal-stat';const name=document.createElement('strong');name.className='meal-type';name.textContent=label;const n=document.createElement('span');n.className='meal-count';n.textContent=counts[key]+'회';cell.append(name,n);stats.append(cell)}
  body.append(stats);
  if(counts.s){const p=document.createElement('p');p.className='meal-caption';p.textContent='기타 수산물(새우·오징어 등) 중심: '+counts.s+'회 · 생선과 별도 분류';body.append(p)}
- const hint=document.createElement('div');hint.className='meal-tip';const strong=document.createElement('strong');strong.textContent='🛒 추천 재료 및 저녁 메뉴';hint.append(strong);
- week.days.forEach(([date],i)=>{const recommendation=week.recommendations[i];if(!recommendation)return;const item=document.createElement('div');item.className='meal-recommend';const title=document.createElement('div');title.className='meal-rec-title';title.textContent=date.split(' ')[1]+' · '+recommendation[0];const ingredients=document.createElement('div');ingredients.className='meal-rec-ingredients';ingredients.textContent='재료: '+recommendation[1];item.append(title,ingredients);hint.append(item)});
+ const hint=document.createElement('div');hint.className='meal-tip';const strong=document.createElement('strong');strong.textContent='🛒 추천 재료 및 메뉴';hint.append(strong);
+ const menus=[...new Set(week.recommendations.map(x=>x[0]))];
+ const ingredients=[...new Set(week.recommendations.flatMap(x=>x[1].split(',').map(v=>v.trim()).filter(Boolean)))];
+ for(const [label,values] of [['추천 재료',ingredients],['추천 메뉴',menus]]){
+  const group=document.createElement('div');group.className='meal-recommend';
+  const title=document.createElement('div');title.className='meal-rec-title';title.textContent=label;
+  const content=document.createElement('div');content.className='meal-rec-ingredients';content.textContent=values.join(', ');
+  group.append(title,content);hint.append(group);
+ }
  const note=document.createElement('div');note.className='meal-tip-note';note.textContent='위 저녁 메뉴는 점심 주찬과의 중복을 줄이기 위한 예시예요. 알레르기, 식재료 보유량, 실제 섭취량에 맞게 조정해 주세요.';hint.append(note);body.append(hint);
  const caution=document.createElement('p');caution.className='meal-caption';caution.textContent='영양소 보완은 메뉴 다양성 관점의 제안이에요. 철·칼슘·비타민 등 실제 부족 여부는 이 식단표만으로 판단할 수 없어요.';body.append(caution);
  $('mealprepPreview').textContent='11월 '+(mealSelected+1)+'주 · '+week.range+' 점심 분석';
