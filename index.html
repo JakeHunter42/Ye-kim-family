@@ -5,6 +5,7 @@
 .extra-items{display:grid;gap:8px}.extra-row{display:flex;gap:10px;align-items:center;border-radius:13px;padding:11px;background:#faf7fd}.extra-row input{accent-color:#9677c1;width:19px;height:19px;flex:none}.extra-row.done .itemtext{text-decoration:line-through;opacity:.6}.section-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.add-section-bar{margin:0 0 13px;justify-content:center}.extra-form{display:flex;gap:7px;margin-top:12px}.extra-form input{flex:1;min-width:0;border:1px solid #e7dfe9;border-radius:11px;padding:11px}.extra-description{white-space:pre-wrap}
 .notice-list{display:grid;gap:10px}.notice-entry{padding:14px;background:#faf7fd;border:1px solid #eee7f2;border-radius:14px}.notice-message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;font-weight:650}.notice-meta{margin-top:9px;font-size:11px;color:#86788f;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.notice-actions{margin-left:auto;display:flex;gap:5px}.notice-form{display:grid;gap:9px;margin-top:12px}.notice-form textarea,.notice-form input{width:100%;min-width:0;border:1px solid #e7dfe9;border-radius:11px;padding:11px;background:white;font:inherit;color:var(--ink)}.notice-form textarea{min-height:90px;resize:vertical}.notice-form .row{justify-content:flex-end}.notice-form input{flex:1}.notice-label{font-size:12px;color:var(--muted)}.notice-author-actions{display:flex;align-items:center;gap:7px}.notice-author-actions input{flex:1 1 90px;width:0;min-width:0}.notice-author-actions .primary,.notice-author-actions .softbtn{flex:0 0 auto;padding:10px 11px;white-space:nowrap}.notice-write-open{display:flex;justify-content:flex-end;margin-top:12px}.notice-write-open .softbtn{font-size:13px}.notice-form.hidden{display:none!important}@media(max-width:360px){.notice-author-actions{flex-wrap:wrap}.notice-author-actions input{flex-basis:100%}}
 .reminder-preview{white-space:normal;overflow:visible;text-overflow:clip;display:grid;gap:5px}.reminder-preview .preview-line{display:flex;align-items:baseline;gap:7px;min-width:0;font-size:12px}.reminder-preview .preview-date{color:#8d6eb0;flex:none;font-size:11px;font-weight:750}.reminder-preview .preview-message{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.reminder-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.reminder-toolbar .softbtn{font-size:12px;padding:9px 11px}.reminder-toolbar .primary{font-size:12px;padding:10px 14px}.reminder-toolbar .is-selected{background:#e7dcf6;color:#71559d}.reminder-month-nav{display:flex;align-items:center;gap:6px;justify-content:center;margin:7px 0 10px}.reminder-month-nav button{border:0;background:#f2ebf8;color:#765d97;border-radius:9px;padding:7px 10px;font-size:13px}.reminder-month-nav strong{font-size:13px;min-width:66px;text-align:center}.reminder-months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}.reminder-months button{border:1px solid #eee5ef;background:#faf7fd;color:#7d7281;border-radius:9px;padding:8px 2px;font-size:11px;font-weight:750}.reminder-months button.active{background:#9375bf;color:white;border-color:#9375bf}.reminder-form-panel{background:#faf7fd;border-radius:14px;padding:12px;margin:10px 0 13px}.reminder-form-panel.hidden{display:none!important}.reminder-form-panel .form{margin-top:0}.reminder-month-note{margin:0 0 10px;font-size:11px;color:var(--muted)}@media(max-width:400px){.reminder-months{grid-template-columns:repeat(7,minmax(0,1fr))}.reminder-toolbar{gap:6px}.reminder-toolbar button{font-size:11px!important}}
+.health-card{background:#faf7fd;border:1px solid #eae3ee;border-radius:13px;padding:12px;margin:7px 0}.health-day{font-size:12px;font-weight:850;color:#806594;margin:14px 0 6px}.health-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.health-chip{font-size:11px;font-weight:750;padding:4px 7px;border-radius:10px;background:#efe5f7;color:#795d99}.health-detail{font-weight:750;font-size:14px;margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere}.health-note{font-size:12px;line-height:1.6;color:#857887;white-space:pre-wrap;margin-top:7px}.health-form{display:grid;gap:9px;padding:12px;margin-top:12px;border-radius:13px;background:#faf7fd}.health-form.hidden{display:none!important}.health-form label{display:grid;gap:4px;font-size:12px;font-weight:750;color:#806e88}.health-form input,.health-form select,.health-form textarea{width:100%;min-width:0;padding:10px;border-radius:9px;background:white;border:1px solid #e9e0eb;font:inherit;font-size:13px}.health-form textarea{min-height:72px}.health-form .row{justify-content:flex-end;gap:7px}.health-open{display:flex;justify-content:flex-end;margin-top:10px}.health-fields{display:grid;grid-template-columns:1.15fr 1fr;gap:7px}
 </style></head><body><main class="shell">
 <div class="top"><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><span id="topStatus" class="status">연결 확인 중</span><button type="button" id="adminToggle" class="managebtn" aria-pressed="false">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></div>
 <header class="hero"><div class="sun">🌤️</div><div class="eyebrow">OUR FAMILY ROUTINE</div><h1>휘규찬 데일리</h1><p>(준)휘 · 규(연) · (해)찬</p></header>
@@ -38,6 +39,27 @@ const defaultMeta={
 let sectionMeta=structuredClone(defaultMeta),editorSection=null,editorCreating=false;
 function metaFor(id){return sectionMeta[id]||defaultMeta[id]||{icon:'📝',title:'새 섹션',description:''}}
 function isNotice(id){const m=metaFor(id);return m.kind==='notice'||(typeof m.title==='string'&&m.title.includes('공지사항'))}
+function isHealth(id){const m=metaFor(id);return m.kind==='health'||(typeof m.title==='string'&&m.title.includes('해찬')&&m.title.includes('건강'))}
+const healthTypes=['증상','병원 방문','예방접종','투약','체온','회복/경과','기타'],healthEditors=new Set();
+function healthNow(){const d=new Date();return {date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),time:[String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0')].join(':')}}
+function healthDate(x){if(x.healthDate)return x.healthDate;const d=x.createdAt?.toDate?.();return d?[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'):'날짜 미기록'}
+function renderHealth(id,p,items){
+ const wrap=p.querySelector('.extra-items'),form=p.querySelector('[data-extra-form]');wrap.replaceChildren();
+ const sorted=[...items].sort((a,b)=>(healthDate(b)+' '+(b.healthTime||'')).localeCompare(healthDate(a)+' '+(a.healthTime||'')));
+ p.querySelector('.extra-preview').textContent=sorted.length?sorted.length+'건 기록 · '+(sorted[0].healthType||'기존 기록')+' · '+(sorted[0].text||'').slice(0,45):'등록된 건강 기록이 없어요';
+ let open=p.querySelector('.health-open');if(!open){open=document.createElement('div');open.className='health-open';open.innerHTML='<button type="button" class="softbtn" data-health-open="'+esc(id)+'">✎ 건강 기록 작성하기</button>';form.before(open)}
+ open.classList.toggle('hidden',healthEditors.has(id)||!loggedIn);
+ const old={};for(const x of form.querySelectorAll('[name]'))old[x.name]=x.value;
+ form.className='health-form'+(healthEditors.has(id)&&loggedIn?'':' hidden');
+ form.innerHTML='<div class="health-fields"><label>날짜<input name="hDate" type="date" required></label><label>시간<input name="hTime" type="time" required></label></div><label>기록 유형<select name="hType">'+healthTypes.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label><label>증상·진료·접종·투약 내용<input name="hDetail" maxlength="180" required placeholder="예: 콧물과 기침 시작, 소아과 진료"></label><label>상세 메모 (선택)<textarea name="hNote" maxlength="1000" placeholder="체온, 처방약 및 투약량, 진료 결과, 이후 상태 등"></textarea></label><div class="row"><button type="submit" class="primary">기록 저장</button><button type="button" class="softbtn" data-health-cancel="'+esc(id)+'">취소</button></div>';
+ const now=healthNow();for(const x of form.querySelectorAll('[name]'))x.value=old[x.name]??(x.name==='hDate'?now.date:x.name==='hTime'?now.time:x.name==='hType'?'증상':'');
+ if(!loggedIn){wrap.innerHTML='<p class="empty">🔐 로그인하면 건강 기록을 볼 수 있어요.</p>';return}
+ if(!sorted.length){wrap.innerHTML='<p class="empty">아직 건강 기록이 없어요.</p>';return}
+ let last='';
+ for(const x of sorted){const date=healthDate(x);if(date!==last){const heading=document.createElement('div');heading.className='health-day';heading.textContent='📅 '+date;wrap.append(heading);last=date}
+  const card=document.createElement('div');card.className='health-card';
+  card.innerHTML='<div class="health-head"><strong>'+esc(x.healthTime||'시간 미기록')+'</strong><span class="health-chip">'+esc(x.healthType||'기존 기록')+'</span>'+(admin?'<span class="edit-tools"><button type="button" class="mini" data-extra-act="edit" data-extra-id="'+esc(x.id)+'">✎</button><button type="button" class="mini" data-extra-act="delete" data-extra-id="'+esc(x.id)+'">×</button></span>':'')+'</div><div class="health-detail">'+esc(x.text||'')+'</div>'+(x.healthNote?'<div class="health-note">'+esc(x.healthNote)+'</div>':'')+(x.author?'<div class="notice-meta">✍ '+esc(x.author)+'</div>':'');wrap.append(card)}
+}
 function prettyDate(value){const d=value?.toDate?.()||(typeof value==='string'?new Date(value):null);return d&&Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d):'작성 시간 미기록'}
 function renderMeta(){
  for(const id of ['reminders','schedule','checklist']){
@@ -92,6 +114,7 @@ function renderExtras(){
    if(notice)return (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)||(b.postedAt||'').localeCompare(a.postedAt||'');
    return (a.createdAt?.seconds||0)-(b.createdAt?.seconds||0);
   });
+  if(isHealth(id)){renderHealth(id,p,items);continue}
   p.querySelector('.extra-preview').textContent=notice?(items.length?items[0].text.slice(0,65):'아직 등록된 공지사항이 없어요'):items.length?'완료 '+items.filter(x=>x.done).length+'/'+items.length+'개 · '+(items.find(x=>!x.done)?.text||'모두 완료'):'아직 등록된 항목이 없어요';
   const wrap=p.querySelector('.extra-items');wrap.replaceChildren();
   const form=p.querySelector('[data-extra-form]');
@@ -136,9 +159,20 @@ $('sections').addEventListener('click',e=>{
  const cancel=e.target.closest('[data-notice-cancel]');
  if(cancel){noticeEditorOpen.delete(cancel.dataset.noticeCancel);renderExtras()}
 });
+$('sections').addEventListener('click',e=>{
+ const open=e.target.closest('[data-health-open]');if(open&&loggedIn){healthEditors.add(open.dataset.healthOpen);renderExtras();return}
+ const cancel=e.target.closest('[data-health-cancel]');if(cancel){healthEditors.delete(cancel.dataset.healthCancel);for(const x of cancel.closest('form').querySelectorAll('[name]'))x.value='';renderExtras()}
+});
 $('sections').addEventListener('submit',e=>{
  const f=e.target.closest('[data-extra-form]');if(!f)return;e.preventDefault();
  if(!loggedIn)return;
+ if(isHealth(f.dataset.extraForm)){
+  const date=f.querySelector('[name="hDate"]').value,time=f.querySelector('[name="hTime"]').value,type=f.querySelector('[name="hType"]').value;
+  const text=f.querySelector('[name="hDetail"]').value.trim().slice(0,180),note=f.querySelector('[name="hNote"]').value.trim().slice(0,1000);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!healthTypes.includes(type)||!text)return;
+  const b=f.querySelector('button[type="submit"]');b.disabled=true;
+  safe(async()=>{await window.familyApi.addHealth(f.dataset.extraForm,{healthDate:date,healthTime:time,healthType:type,text,healthNote:note,author:noticeAuthorFromLogin()||'가족'});healthEditors.delete(f.dataset.extraForm);renderExtras()}).finally(()=>{if(b.isConnected)b.disabled=false});return;
+ }
  if(isNotice(f.dataset.extraForm)){
   const body=f.querySelector('[name="noticeText"]'),by=f.querySelector('[name="author"]');
   const value=body.value.trim().slice(0,1500),author=(noticeAuthorFromLogin()||by.value.trim()).slice(0,30);
@@ -316,13 +350,14 @@ window.familyApi={
   for(let i=0;i<items.length;i+=400){const batch=writeBatch(db);for(const x of items.slice(i,i+400))batch.delete(doc(ref.extra,x.id));await batch.commit()}
  },
  addExtra:(sectionId,text,author)=>addDoc(ref.extra,{sectionId,text,done:false,...(author?{author,postedAt:new Date().toISOString()}:{}),createdAt:serverTimestamp()}),
+ addHealth:(sectionId,data)=>addDoc(ref.extra,{sectionId,...data,createdAt:serverTimestamp()}),
  updateExtra:(id,changes)=>updateDoc(doc(ref.extra,id),changes),
  deleteExtra:id=>deleteDoc(doc(ref.extra,id)),
  swapSchedule
 };
 async function updateLayout(order){return setDoc(layoutRef,{sections:order},{merge:true})}
 async function swapSchedule(a,b){/* adjacent items can also have different times: swap their displayed positions by swapping time and order */const batch=writeBatch(db);batch.update(doc(ref.schedule,a.id),{time:b.time,order:b.order??0});batch.update(doc(ref.schedule,b.id),{time:a.time,order:a.order??0});await batch.commit()}
-function cleanup(){noticeEditorOpen.clear();for(const stop of unsub)stop();unsub=[];checks=[];reminders=[];schedule=[];extraItems=[];loggedIn=false;setAdmin(false);renderAll()}
+function cleanup(){healthEditors.clear();noticeEditorOpen.clear();for(const stop of unsub)stop();unsub=[];checks=[];reminders=[];schedule=[];extraItems=[];loggedIn=false;setAdmin(false);renderAll()}
 function connect(){
  for(const kind of ['checklist','reminders','schedule','extra']){
   unsub.push(onSnapshot(ref[kind],snap=>{
