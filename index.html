@@ -8,6 +8,56 @@
 .health-card{background:#faf7fd;border:1px solid #eae3ee;border-radius:13px;padding:12px;margin:7px 0}.health-day{font-size:12px;font-weight:850;color:#806594;margin:14px 0 6px}.health-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.health-chip{font-size:11px;font-weight:750;padding:4px 7px;border-radius:10px;background:#efe5f7;color:#795d99}.health-detail{font-weight:750;font-size:14px;margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere}.health-note{font-size:12px;line-height:1.6;color:#857887;white-space:pre-wrap;margin-top:7px}.health-form{display:grid;gap:9px;padding:12px;margin-top:12px;border-radius:13px;background:#faf7fd}.health-form.hidden{display:none!important}.health-form label{display:grid;gap:4px;font-size:12px;font-weight:750;color:#806e88}.health-form input,.health-form select,.health-form textarea{width:100%;min-width:0;padding:10px;border-radius:9px;background:white;border:1px solid #e9e0eb;font:inherit;font-size:13px}.health-form textarea{min-height:72px}.health-form .row{justify-content:flex-end;gap:7px}.health-open{display:flex;justify-content:flex-end;margin-top:10px}.health-fields{display:grid;grid-template-columns:1.15fr 1fr;gap:7px}
 .guestbook-pager{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0 4px}.guestbook-pager button{font-size:12px;border:1px solid #e7deef;background:#fff;border-radius:10px;padding:8px 11px;color:#775d97;font-weight:750}.guestbook-pager button:disabled{opacity:.35;cursor:not-allowed}.guestbook-pager .page-status{font-size:12px;color:#81728b;font-variant-numeric:tabular-nums}
 .meal-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.meal-tabs button{padding:9px 2px;background:#faf7fd;border:1px solid #e6deef;border-radius:10px;color:#765d91;font-weight:800;font-size:12px}.meal-tabs button.active{background:#9276bc;color:white}.meal-day{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;column-gap:10px;border-bottom:1px solid #eee5ee;padding:12px 3px;font-size:13px}.meal-day .meal-day-head{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.meal-day .day{font-size:17px;color:#705583;font-weight:900;line-height:1.25}.meal-day .meal-date-label{font-size:11px;color:#a399aa;font-weight:500}.meal-day .meal-lunch-info{padding-left:0;min-width:0;line-height:1.55;overflow-wrap:anywhere}.meal-day .meal-protein{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 9px;margin-top:12px;border-radius:7px;background:#f0e7fa;border:1px solid #e4d4f3;color:#704a94;font-size:12px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}.meal-day .meal-protein-label{font-size:10px;color:#846b9d;font-weight:650}.meal-day .meal-protein-value{font-size:12px;color:#634083;font-weight:850}.meal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.meal-stat{background:#faf5fc;border-radius:12px;text-align:center;padding:11px 2px;font-size:11px;color:#796d80}.meal-stat .meal-type{display:block;color:#77589a;font-size:clamp(13px,3.7vw,17px);font-weight:850;line-height:1.3;word-break:keep-all}.meal-stat .meal-count{display:block;margin-top:6px;color:#81738b;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}.meal-tip{background:#faf6fc;border-radius:12px;padding:12px;line-height:1.65;font-size:12px}.meal-tip>strong{display:block;font-size:14px;margin-bottom:10px}.meal-recommend{padding:9px 0;border-top:1px solid #ebe4ef}.meal-recommend:first-of-type{border-top:0}.meal-recommend .meal-rec-title{font-weight:850;color:#584568;font-size:13px}.meal-recommend .meal-rec-ingredients{color:#897a8f;font-size:11px;margin-top:4px}.meal-tip-note{font-size:11px;color:#958799;margin-top:9px}.meal-caption{font-size:11px;color:#918594;line-height:1.6;margin-top:10px}
+
+/* Readable type scale v1: keep the original layout and enlarge text for everyday mobile use */
+body{font-size:16px;line-height:1.55}
+.sectiontitle{font-size:21px;line-height:1.4}
+.preview,.reminder-preview .preview-line{font-size:14px;line-height:1.55;color:#786b81}
+.reminder-preview .preview-date{font-size:13px}
+.schedule-desc,.muted,.hero p,.admin-note,.edit-field,.edit-field label{font-size:14px}
+.live-clock-date{font-size:13px}.live-clock-time{font-size:16px}
+.managebtn,.smicon{font-size:14px}
+.softbtn,.primary,.viewtabs button,.person{font-size:14px}
+.time{font-size:14px}.task{font-size:16px;line-height:1.5}.task small{font-size:13px}
+.check,.reminder,.extra-row{font-size:16px;line-height:1.55}
+.datepill{font-size:13px;margin-top:5px}
+.form input,.form select,.extra-form input,.notice-form textarea,.notice-form input,.edit-field input,.edit-field textarea,.authform input{font-size:16px}
+.empty{font-size:14px}
+.notice-message,.health-detail{font-size:16px}
+.notice-meta,.notice-label,.health-chip,.health-day,.health-note,.health-form label{font-size:13px}
+.health-form input,.health-form select,.health-form textarea{font-size:16px}
+.reminder-toolbar .softbtn,.reminder-toolbar .primary{font-size:14px}
+.reminder-month-nav button,.reminder-month-nav strong{font-size:14px}
+.reminder-months button{font-size:13px;padding:10px 2px}
+.reminder-month-note{font-size:13px}
+.guestbook-pager button,.guestbook-pager .page-status{font-size:14px}
+.meal-tabs button{font-size:14px;padding:11px 2px}
+.meal-day{grid-template-columns:120px minmax(0,1fr);gap:10px;font-size:16px;padding:14px 3px;line-height:1.5}
+.meal-day .day{font-size:19px}
+.meal-day .meal-date-label{font-size:13px;color:#8d8094}
+.meal-day .meal-protein{font-size:14px;padding:5px 10px}
+.meal-day .meal-protein-value{font-size:14px}
+.meal-stat{font-size:13px}
+.meal-stat .meal-type{font-size:clamp(14px,3.9vw,18px)}
+.meal-stat .meal-count{font-size:13px}
+.meal-tip{font-size:14px;line-height:1.65}
+.meal-tip>strong{font-size:16px}
+.meal-recommend .meal-rec-title{font-size:15px}
+.meal-recommend .meal-rec-ingredients{font-size:14px;line-height:1.65}
+.meal-tip-note,.meal-caption{font-size:13px;line-height:1.65}
+.status,.foot{font-size:13px}
+@media(max-width:400px){
+ .reminder-toolbar button{font-size:14px!important}
+ .reminder-months button{font-size:12px}
+ .meal-day{grid-template-columns:112px minmax(0,1fr);column-gap:8px}
+ .meal-day .meal-date-label{font-size:12px}
+ .meal-day .day{font-size:18px}
+}
+@media(max-width:340px){
+ .meal-day{grid-template-columns:100px minmax(0,1fr);column-gap:7px}
+ .meal-day .meal-date-label{font-size:11px}
+ .reminder-months{gap:3px}
+}
 </style></head><body><main class="shell">
 <div class="top"><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><span id="topStatus" class="status">연결 확인 중</span><button type="button" id="adminToggle" class="managebtn" aria-pressed="false">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></div>
 <header class="hero"><div class="sun">🌤️</div><div class="eyebrow">OUR FAMILY ROUTINE</div><h1>휘규찬 데일리</h1><p>(준)휘 · 규(연) · (해)찬</p></header>
