@@ -18,6 +18,13 @@
 <div class="modalback" id="scheduleSectionModal" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="scheduleSectionModalTitle"><div class="modalhead"><h2 id="scheduleSectionModalTitle">섹션 편집</h2><button type="button" id="scheduleSectionClose" class="modalclose" aria-label="닫기">×</button></div><form id="scheduleSectionForm" class="authform"><label class="edit-field">아이콘 (이모지)<input id="scheduleSectionIcon" maxlength="16" required placeholder="🕰️"></label><label class="edit-field">제목<input id="scheduleSectionTitle" maxlength="40" required placeholder="하루 일과표"></label><label class="edit-field">설명<textarea id="scheduleSectionDescription" maxlength="240" rows="3" placeholder="일과표 아래에 표시할 안내 문구"></textarea></label><p class="muted">수정한 제목·아이콘·설명은 두 휴대폰에 동기화돼요. 새 섹션은 체크리스트 형태로 생성돼요.</p><button type="submit" class="primary" id="scheduleSectionSave">변경사항 저장</button><p id="scheduleSectionError" class="status error" role="status"></p></form></div></div>
 <script>
 const persons={hae:'해찬',mom:'규연',jun:'준휘'};
+function noticeAuthorFromLogin(){
+ const email=String(window.familySignedInEmail||'').trim().toLowerCase();
+ const local=email.split('@')[0];
+ if(email==='junhwi.ye@gmail.com')return '준휘(아빠)';
+ if(local==='cathykim.kor')return '규연(엄마)';
+ return '';
+}
 const defaultRows=[['05:30','hae','기상','⏰'],['05:30','mom','기상','⏰'],['07:00','jun','샤워','🚿'],['07:30','hae','밥','🍚'],['07:30','mom','출근 준비','💼'],['07:30','jun','밥','🍚'],['08:50','hae','등원','🏫'],['08:50','jun','등원','🏫'],['16:00','mom','퇴근','👜'],['16:30','hae','하원','🏡'],['16:30','mom','하원','🏡'],['17:30','hae','저녁','🍽️'],['17:30','mom','저녁','🍽️'],['18:30','hae','목욕','🛁'],['18:30','mom','목욕','🛁'],['19:00','hae','취침','🌙']];
 const $=id=>document.getElementById(id);const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let selected=null,fullView=readLocal('family-v3-full-view',false),admin=false,loggedIn=false,checks=[],reminders=[],schedule=[],extraItems=[],customSections=[],sectionOrder=['reminders','schedule','checklist'];
@@ -89,7 +96,10 @@ function renderExtras(){
   if(notice){
    form.className='notice-form';form.classList.remove('admin-only');
    form.innerHTML='<label class="notice-label">공지 내용<textarea name="noticeText" maxlength="1500" required placeholder="가족에게 남길 공지사항을 입력하세요."></textarea></label><div class="row"><input name="author" maxlength="30" required placeholder="작성자 이름" aria-label="작성자 이름"><button type="submit" class="primary">글 남기기</button></div>';
-   form.querySelector('[name="author"]').value=localStorage.getItem('family-notice-author')||'';
+   const authorField=form.querySelector('[name="author"]'),linkedAuthor=noticeAuthorFromLogin();
+   authorField.value=linkedAuthor||'';
+   authorField.readOnly=!!linkedAuthor;
+   authorField.title=linkedAuthor?'로그인한 계정으로 작성자가 자동 설정됩니다.':'작성자 이름을 입력하세요.';
   }else{
    form.className='extra-form admin-only';
    form.innerHTML='<input type="text" maxlength="120" required placeholder="새 항목 입력" aria-label="새 항목"><button class="primary" type="submit">+ 추가</button>';
@@ -116,10 +126,10 @@ $('sections').addEventListener('submit',e=>{
  if(!loggedIn)return;
  if(isNotice(f.dataset.extraForm)){
   const body=f.querySelector('[name="noticeText"]'),by=f.querySelector('[name="author"]');
-  const value=body.value.trim().slice(0,1500),author=by.value.trim().slice(0,30);
+  const value=body.value.trim().slice(0,1500),author=(noticeAuthorFromLogin()||by.value.trim()).slice(0,30);
   if(!value||!author)return;
   const btn=f.querySelector('button');btn.disabled=true;
-  safe(async()=>{await window.familyApi.addExtra(f.dataset.extraForm,value,author);localStorage.setItem('family-notice-author',author);body.value=''}).finally(()=>btn.disabled=false);
+  safe(async()=>{await window.familyApi.addExtra(f.dataset.extraForm,value,author);body.value=''}).finally(()=>btn.disabled=false);
   return;
  }
  if(!admin)return;const input=f.querySelector('input'),value=input.value.trim().slice(0,120);if(!value)return;
@@ -230,7 +240,7 @@ function connect(){
   syncCustomPanels();setSections();renderMeta();renderAll();
  },e=>message(errText(e))));
 }
-onAuthStateChanged(auth,user=>{cleanup();if(user){loggedIn=true;$('loginForm').classList.add('hidden');$('loggedIn').classList.remove('hidden');$('signedInAs').textContent=user.email+' 계정으로 로그인됨';$('authMessage').textContent='준비물·알림장·일정이 가족에게 실시간 공유돼요.';$('loginOpen').textContent='●';$('loginOpen').title='계정';status('연결 중');connect();safe(seedSchedule)}else{$('loginForm').classList.remove('hidden');$('loggedIn').classList.add('hidden');$('loginOpen').textContent='👤';status('로그인 필요');$('authMessage').textContent='준휘·규연의 Firebase 계정으로 로그인해 주세요.'}renderAll()},e=>{status('로그인 오류','error');message(errText(e))});
+onAuthStateChanged(auth,user=>{cleanup();window.familySignedInEmail=user?.email||'';if(user){loggedIn=true;$('loginForm').classList.add('hidden');$('loggedIn').classList.remove('hidden');$('signedInAs').textContent=user.email+' 계정으로 로그인됨';$('authMessage').textContent='준비물·알림장·일정이 가족에게 실시간 공유돼요.';$('loginOpen').textContent='●';$('loginOpen').title='계정';status('연결 중');connect();safe(seedSchedule)}else{$('loginForm').classList.remove('hidden');$('loggedIn').classList.add('hidden');$('loginOpen').textContent='👤';status('로그인 필요');$('authMessage').textContent='준휘·규연의 Firebase 계정으로 로그인해 주세요.'}renderAll()},e=>{status('로그인 오류','error');message(errText(e))});
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();const b=$('loginForm').querySelector('button');b.disabled=true;safe(async()=>{await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);$('loginPassword').value='';$('loginModal').classList.remove('show')}).finally(()=>{b.disabled=false})});$('logoutBtn').addEventListener('click',()=>safe(()=>signOut(auth)));
 $('addForm').addEventListener('submit',e=>{e.preventDefault();if(!admin)return;const input=$('newItem'),name=input.value.trim().slice(0,60);if(!name)return;safe(async()=>{await addDoc(ref.checklist,{name,checked:false,createdAt:serverTimestamp()});input.value=''})});
 $('reminderForm').addEventListener('submit',e=>{e.preventDefault();if(!admin)return;const text=$('reminderText').value.trim().slice(0,200),date=$('reminderDate').value;if(!text)return;safe(async()=>{await addDoc(ref.reminders,{text,date,done:false,createdAt:serverTimestamp()});$('reminderText').value='';$('reminderDate').value=''})});
