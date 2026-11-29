@@ -43,29 +43,26 @@
   const daily=data.daily;
   const card=document.createElement('article');card.className='family-weather-day';
   const head=document.createElement('div');head.className='family-weather-daytop';
-  const title=document.createElement('span');title.className='family-weather-dayname';
-  title.textContent=index===0?'오늘':'내일';
-  const icon=document.createElement('span');icon.className='family-weather-icon';
-  icon.textContent=iconFor(daily.weather_code[index]);icon.setAttribute('aria-hidden','true');
-  head.append(title,icon);card.append(head);
-  const summary=document.createElement('div');summary.className='family-weather-detail';
-  summary.textContent=labelFor(daily.weather_code[index]);card.append(summary);
+  const title=document.createElement('strong');title.className='family-weather-dayname';title.textContent=index===0?'오늘':'내일';
+  const icon=document.createElement('span');icon.className='family-weather-icon';icon.textContent=iconFor(daily.weather_code[index]);icon.setAttribute('aria-hidden','true');
+  const condition=document.createElement('span');condition.className='family-weather-condition';condition.textContent=labelFor(daily.weather_code[index]);
+  const rain=document.createElement('span');rain.className='family-weather-rain';
+  rain.textContent='☂ '+formatPercent(daily.precipitation_probability_max[index]);
+  head.append(title,icon,condition,rain);card.append(head);
+
+  const line=document.createElement('div');line.className='family-weather-values';
   const temperatures=document.createElement('div');temperatures.className='family-weather-temp';
-  const min=document.createElement('span');min.className='family-weather-low';
-  min.textContent=formatNumber(daily.temperature_2m_min[index]);
-  const max=document.createElement('span');max.className='family-weather-high';
-  max.textContent=formatNumber(daily.temperature_2m_max[index]);
-  temperatures.append(min,max);card.append(temperatures);
-  const feelsLike=document.createElement('div');feelsLike.className='family-weather-detail';
-  const feelsLabel=document.createElement('span');feelsLabel.textContent='체감 최저~최고 ';
-  const feelsValue=document.createElement('strong');
-  feelsValue.textContent=formatNumber(daily.apparent_temperature_min[index])+' ~ '+formatNumber(daily.apparent_temperature_max[index]);
-  feelsLike.append(feelsLabel,feelsValue);card.append(feelsLike);
-  const precipitation=document.createElement('div');precipitation.className='family-weather-detail';
-  const precipLabel=document.createElement('span');precipLabel.textContent='최대 강수확률 ';
-  const precipValue=document.createElement('strong');
-  precipValue.textContent=formatPercent(daily.precipitation_probability_max[index]);
-  precipitation.append(precipLabel,precipValue);card.append(precipitation);
+  const min=document.createElement('span');min.className='family-weather-low';min.textContent=formatNumber(daily.temperature_2m_min[index]);
+  const max=document.createElement('span');max.className='family-weather-high';max.textContent=formatNumber(daily.temperature_2m_max[index]);
+  const slash=document.createElement('span');slash.className='family-weather-separator';slash.textContent='/';
+  temperatures.append(min,slash,max);
+
+  const feelsLike=document.createElement('div');feelsLike.className='family-weather-feels';
+  const feelsLabel=document.createElement('span');feelsLabel.textContent='체감 ';
+  const feelsValue=document.createElement('span');feelsValue.className='family-weather-feels-value';
+  feelsValue.textContent=formatNumber(daily.apparent_temperature_min[index])+' / '+formatNumber(daily.apparent_temperature_max[index]);
+  feelsLike.append(feelsLabel,feelsValue);
+  line.append(temperatures,feelsLike);card.append(line);
   return card;
  }
  let working=false;
