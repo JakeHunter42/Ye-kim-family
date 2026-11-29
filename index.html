@@ -405,7 +405,7 @@ function renderReminders(){
  }
 }
 
-const mealWeeks=[{"range":"11/2–6","days":[["2 월","소불고기","쇠고기","m"],["3 화","닭살간장조림","닭고기","m"],["4 수","두부소보로채소덮밥","두부","t"],["5 목","돈육장조림","돼지고기","m"],["6 금","삼색달걀말이","달걀","t"]],"tip":"육류 3일, 두부·달걀 2일. 저녁에는 생선과 다양한 채소를 고려해 보세요.","recommendations":[["대구살찜 · 브로콜리","대구살, 브로콜리, 당근"],["두부채소전","두부, 애호박, 당근"],["닭고기 단호박찜","닭고기, 단호박, 양파"],["연어구이 · 감자매시","연어, 감자, 브로콜리"],["소고기채소완자","소고기, 당근, 버섯"]]},{"range":"11/9–13","days":[["9 월","닭갈비","닭고기","m"],["10 화","소고기배추찜","쇠고기","m"],["11 수","돈육파인애플볶음밥","돼지고기","m"],["12 목","채소오리구이","오리고기","m"],["13 금","새우살채소볶음","새우","s"]],"tip":"육류 중심 메뉴가 많은 주예요. 저녁에는 두부·달걀 또는 생선 활용을 고려해 보세요.","recommendations":[["흰살생선채소찜","대구살, 애호박, 당근"],["두부달걀찜","두부, 달걀, 브로콜리"],["연어감자구이","연어, 감자, 양파"],["버섯두부완자","두부, 버섯, 당근"],["닭고기단호박찜","닭고기, 단호박, 브로콜리"]]},{"range":"11/16–20","days":[["16 월","돈육 요리","돼지고기","m"],["17 화","닭다리살스테이크","닭고기","m"],["18 수","오징어덮밥","오징어","s"],["19 목","메추리알장조림","메추리알","t"],["20 금","두부구이","두부","t"]],"tip":"육류와 두부·달걀, 오징어가 섞인 주예요. 생선과 다른 채소 요리를 고려해 보세요.","recommendations":[["연어채소구이","연어, 애호박, 당근"],["두부버섯전","두부, 버섯, 당근"],["소고기단호박볶음","소고기, 단호박, 양파"],["흰살생선감자찜","대구살, 감자, 브로콜리"],["닭고기채소완자","닭고기, 당근, 애호박"]]},{"range":"11/23–27","days":[["23 월","로제찜닭","닭고기","m"],["24 화","과일양념돈불고기","돼지고기","m"],["25 수","새우카레 · 미니돈까스","새우·돼지고기","m"],["26 목","소고기파프리카볶음","쇠고기","m"],["27 금","달걀찜","달걀","t"]],"tip":"육류 중심 4일, 달걀 1일. 집에서는 생선·두부와 다양한 채소를 활용해 보세요.","recommendations":[["연어구이 · 브로콜리찜","연어, 브로콜리, 감자"],["두부애호박전","두부, 애호박, 당근"],["닭고기단호박찜","닭고기, 단호박, 양파"],["흰살생선찜 · 채소밥","대구살, 당근, 애호박"],["두부버섯완자","두부, 버섯, 브로콜리"]]},{"range":"11/30","days":[["30 월","닭살소금구이","닭고기","m"]],"tip":"11월 마지막 주는 월요일만 확인돼요. 나머지 요일은 12월 식단표가 올라와야 분석할 수 있어요.","recommendations":[["두부채소전 · 감자","두부, 애호박, 당근, 감자"]]}];
+const legacyMealWeeks=[{"range":"11/2–6","days":[["2 월","소불고기","쇠고기","m"],["3 화","닭살간장조림","닭고기","m"],["4 수","두부소보로채소덮밥","두부","t"],["5 목","돈육장조림","돼지고기","m"],["6 금","삼색달걀말이","달걀","t"]],"tip":"육류 3일, 두부·달걀 2일. 저녁에는 생선과 다양한 채소를 고려해 보세요.","recommendations":[["대구살찜 · 브로콜리","대구살, 브로콜리, 당근"],["두부채소전","두부, 애호박, 당근"],["닭고기 단호박찜","닭고기, 단호박, 양파"],["연어구이 · 감자매시","연어, 감자, 브로콜리"],["소고기채소완자","소고기, 당근, 버섯"]]},{"range":"11/9–13","days":[["9 월","닭갈비","닭고기","m"],["10 화","소고기배추찜","쇠고기","m"],["11 수","돈육파인애플볶음밥","돼지고기","m"],["12 목","채소오리구이","오리고기","m"],["13 금","새우살채소볶음","새우","s"]],"tip":"육류 중심 메뉴가 많은 주예요. 저녁에는 두부·달걀 또는 생선 활용을 고려해 보세요.","recommendations":[["흰살생선채소찜","대구살, 애호박, 당근"],["두부달걀찜","두부, 달걀, 브로콜리"],["연어감자구이","연어, 감자, 양파"],["버섯두부완자","두부, 버섯, 당근"],["닭고기단호박찜","닭고기, 단호박, 브로콜리"]]},{"range":"11/16–20","days":[["16 월","돈육 요리","돼지고기","m"],["17 화","닭다리살스테이크","닭고기","m"],["18 수","오징어덮밥","오징어","s"],["19 목","메추리알장조림","메추리알","t"],["20 금","두부구이","두부","t"]],"tip":"육류와 두부·달걀, 오징어가 섞인 주예요. 생선과 다른 채소 요리를 고려해 보세요.","recommendations":[["연어채소구이","연어, 애호박, 당근"],["두부버섯전","두부, 버섯, 당근"],["소고기단호박볶음","소고기, 단호박, 양파"],["흰살생선감자찜","대구살, 감자, 브로콜리"],["닭고기채소완자","닭고기, 당근, 애호박"]]},{"range":"11/23–27","days":[["23 월","로제찜닭","닭고기","m"],["24 화","과일양념돈불고기","돼지고기","m"],["25 수","새우카레 · 미니돈까스","새우·돼지고기","m"],["26 목","소고기파프리카볶음","쇠고기","m"],["27 금","달걀찜","달걀","t"]],"tip":"육류 중심 4일, 달걀 1일. 집에서는 생선·두부와 다양한 채소를 활용해 보세요.","recommendations":[["연어구이 · 브로콜리찜","연어, 브로콜리, 감자"],["두부애호박전","두부, 애호박, 당근"],["닭고기단호박찜","닭고기, 단호박, 양파"],["흰살생선찜 · 채소밥","대구살, 당근, 애호박"],["두부버섯완자","두부, 버섯, 브로콜리"]]},{"range":"11/30","days":[["30 월","닭살소금구이","닭고기","m"]],"tip":"11월 마지막 주는 월요일만 확인돼요. 나머지 요일은 12월 식단표가 올라와야 분석할 수 있어요.","recommendations":[["두부채소전 · 감자","두부, 애호박, 당근, 감자"]]}];
 function defaultMealWeek(){
  const today=new Date();
  const firstWeek=new Date(2026,10,2);
@@ -417,12 +417,58 @@ function defaultMealWeek(){
  return Math.max(0,Math.min(mealWeeks.length-1,Math.floor(daysSinceFirst/7)));
 }
 let mealSelected=defaultMealWeek();
+let mealMonthSelected='2026-11',mealMonthTouched=false;
+function autoWeekForMonth(month,weeks){
+ const today=new Date();const nowMonth=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
+ if(month!==nowMonth)return 0;
+ const current=today.getDate(),index=weeks.findIndex(w=>w.firstDay<=current&&w.lastDay>=current);
+ if(index>=0)return index;
+ return current<(weeks[0]?.firstDay||1)?0:weeks.length-1;
+}
+function buildApprovedWeeks(month,items){
+ const rows=(Array.isArray(items)?items:[]).filter(x=>typeof x.date==='string'&&x.date.startsWith(month+'-')&&(x.mainDish||x.lunch)).sort((a,b)=>a.date.localeCompare(b.date));
+ const groups=new Map();const names=['일','월','화','수','목','금','토'];
+ for(const x of rows){
+  const date=new Date(x.date+'T12:00:00');if(isNaN(date.getTime()))continue;
+  const day=date.getDay();if(day===0||day===6)continue;
+  const monday=new Date(date);monday.setDate(date.getDate()-((day+6)%7));
+  const key=monday.getFullYear()+'-'+String(monday.getMonth()+1).padStart(2,'0')+'-'+String(monday.getDate()).padStart(2,'0');
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push([date.getDate()+' '+names[day],String(x.mainDish||x.lunch||''),String(x.protein||'미확인'),['m','t','f','s','o'].includes(x.category)?x.category:'o']);
+ }
+ return [...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,days])=>{
+  const first=Number(days[0][0].split(' ')[0]),last=Number(days[days.length-1][0].split(' ')[0]);
+  const meats=days.filter(d=>d[3]==='m').length;
+  const recommendation=meats>=3?
+   [['두부달걀찜','두부, 달걀, 브로콜리'],['연어감자구이','연어, 감자, 당근'],['대구살채소찜','대구살, 애호박, 당근'],['두부버섯전','두부, 버섯, 당근']]:
+   [['연어채소구이','연어, 애호박, 당근'],['소고기채소완자','소고기, 당근, 브로콜리'],['두부감자전','두부, 감자, 양파'],['닭고기단호박찜','닭고기, 단호박, 애호박']];
+  return {range:month.slice(5)+'/'+first+'–'+last,days,firstDay:first,lastDay:last,recommendations:recommendation};
+ });
+}
+function mealAvailableMonths(){
+ return [...new Set(['2026-11',...Object.keys(window.daycareApprovedMeals||{}).filter(x=>/^20\d\d-(0[1-9]|1[0-2])$/.test(x))])].sort().reverse();
+}
+window.addEventListener('daycare-meals-changed',()=>{
+ const now=new Date(),month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ if(!mealMonthTouched&&window.daycareApprovedMeals?.[month])mealMonthSelected=month;
+ mealSelected=-1;renderMealPrep();
+});
 function renderMealPrep(){
- const tabs=$('mealWeekTabs'),body=$('mealWeekContent');tabs.replaceChildren();body.replaceChildren();
+ const tabs=$('mealWeekTabs'),body=$('mealWeekContent'),monthSelect=$('mealMonthSelect');tabs.replaceChildren();body.replaceChildren();
+ const months=mealAvailableMonths();
+ if(!months.includes(mealMonthSelected))mealMonthSelected=months[0]||'2026-11';
+ monthSelect.replaceChildren();
+ for(const month of months){const option=document.createElement('option');option.value=month;option.textContent=month.replace('-','년 ')+'월'+(window.daycareApprovedMeals?.[month]?' · 등록됨':' · 예시');monthSelect.append(option)}
+ monthSelect.value=mealMonthSelected;
+ monthSelect.onchange=()=>{mealMonthSelected=monthSelect.value;mealMonthTouched=true;mealSelected=-1;renderMealPrep()};
+ const approved=window.daycareApprovedMeals?.[mealMonthSelected];
+ const mealWeeks=approved?buildApprovedWeeks(mealMonthSelected,approved.days):legacyMealWeeks;
+ if(!mealWeeks.length){body.innerHTML='<p class="empty">등록된 점심 메뉴가 없어요. 어린이집 자료 관리에서 식단을 확인해 주세요.</p>';$('mealprepPreview').textContent='등록된 점심 메뉴가 없어요';return}
+ if(mealSelected<0||mealSelected>=mealWeeks.length)mealSelected=approved?autoWeekForMonth(mealMonthSelected,mealWeeks):defaultMealWeek();
  mealWeeks.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'주';b.className=i===mealSelected?'active':'';b.setAttribute('aria-pressed',String(i===mealSelected));b.addEventListener('click',()=>{mealSelected=i;renderMealPrep()});tabs.append(b)});
  const week=mealWeeks[mealSelected],heading=document.createElement('p');heading.style.fontWeight='800';heading.textContent=week.range+' 점심 주찬';body.append(heading);
  const counts={m:0,t:0,f:0,s:0};
- for(const [date,dish,protein,category] of week.days){counts[category]++;const row=document.createElement('div');row.className='meal-day';const [num,dayName]=date.split(' ');const header=document.createElement('div');header.className='meal-day-head';const d=document.createElement('strong');d.className='day';d.textContent=dayName;const dateLabel=document.createElement('span');dateLabel.className='meal-date-label';dateLabel.textContent='(11월 '+num+'일)';header.append(d,dateLabel);const content=document.createElement('div');content.className='meal-lunch-info';content.textContent=dish;const note=document.createElement('div');note.className='meal-protein';const proteinValue=document.createElement('strong');proteinValue.className='meal-protein-value';proteinValue.textContent=protein;note.append(proteinValue);content.append(note);row.append(header,content);body.append(row)}
+ for(const [date,dish,protein,category] of week.days){counts[category]++;const row=document.createElement('div');row.className='meal-day';const [num,dayName]=date.split(' ');const header=document.createElement('div');header.className='meal-day-head';const d=document.createElement('strong');d.className='day';d.textContent=dayName;const dateLabel=document.createElement('span');dateLabel.className='meal-date-label';dateLabel.textContent='('+Number(mealMonthSelected.slice(5))+'월 '+num+'일)';header.append(d,dateLabel);const content=document.createElement('div');content.className='meal-lunch-info';content.textContent=dish;const note=document.createElement('div');note.className='meal-protein';const proteinValue=document.createElement('strong');proteinValue.className='meal-protein-value';proteinValue.textContent=protein;note.append(proteinValue);content.append(note);row.append(header,content);body.append(row)}
  const stats=document.createElement('div');stats.className='meal-stats';
  for(const [key,label] of [['m','육류'],['t','두부·달걀'],['f','생선']]){const cell=document.createElement('div');cell.className='meal-stat';const name=document.createElement('strong');name.className='meal-type';name.textContent=label;const n=document.createElement('span');n.className='meal-count';n.textContent=counts[key]+'회';cell.append(name,n);stats.append(cell)}
  body.append(stats);
@@ -438,7 +484,7 @@ function renderMealPrep(){
  }
  const note=document.createElement('div');note.className='meal-tip-note';note.textContent='위 저녁 메뉴는 점심 주찬과의 중복을 줄이기 위한 예시예요. 알레르기, 식재료 보유량, 실제 섭취량에 맞게 조정해 주세요.';hint.append(note);body.append(hint);
  const caution=document.createElement('p');caution.className='meal-caption';caution.textContent='영양소 보완은 메뉴 다양성 관점의 제안이에요. 철·칼슘·비타민 등 실제 부족 여부는 이 식단표만으로 판단할 수 없어요.';body.append(caution);
- $('mealprepPreview').textContent='11월 '+(mealSelected+1)+'주 · '+week.range+' 점심 분석';
+ $('mealprepPreview').textContent=mealMonthSelected.replace('-','년 ')+'월 '+(mealSelected+1)+'주 · '+week.range+' 점심 분석';
 }
 
 function renderAll(){renderPreview();renderSchedule();renderChecks();renderReminders();renderExtras();renderMealPrep()}
