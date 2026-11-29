@@ -18,6 +18,19 @@ const validTime=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v||'');
 const form=$('familyCalendarForm');
 const color=owner=>owners[owner]?.color||owners.family.color;
 const label=owner=>owners[owner]?.name||'가족';
+const participantInputs=()=>[...form.querySelectorAll('input[name="familyCalendarParticipant"]')];
+const eventOwners=e=>Array.isArray(e.owners)&&e.owners.length? [...new Set(e.owners.filter(k=>owners[k]))] : [owners[e.owner]?e.owner:'family'];
+function chooseOwners(list){
+ const selected=new Set(list);
+ participantInputs().forEach(input=>{input.checked=selected.has(input.value)});
+}
+function selectedOwners(){return participantInputs().filter(input=>input.checked).map(input=>input.value)}
+function syncFamilyChoice(changed){
+ const inputs=participantInputs(),family=inputs.find(input=>input.value==='family');
+ if(changed.value==='family'&&changed.checked)inputs.forEach(input=>{if(input!==family)input.checked=false});
+ else if(changed.value!=='family'&&changed.checked)family.checked=false;
+}
+participantInputs().forEach(input=>input.addEventListener('change',()=>syncFamilyChoice(input)));
 function showStatus(value,error=false){const node=$('familyCalendarStatus');node.textContent=value;node.classList.toggle('error',error)}
 function error(err){console.error('Family calendar:',err);showStatus((err?.code==='permission-denied'?'가족 캘린더 접근 권한을 확인해 주세요.':err?.message||'일정 저장에 실패했어요.'),true)}
 function setBusy(b){state.busy=b;form.querySelector('button[type=submit]').disabled=b}
@@ -32,7 +45,7 @@ function setTimesVisible(){
 }
 function beginAdd(){
  if(!state.user){showStatus('먼저 로그인해 주세요.',true);return}
- state.editing=null;form.reset();$('familyCalendarDate').value=state.selected;$('familyCalendarOwner').value='family';$('familyCalendarAllDay').checked=false;
+ state.editing=null;form.reset();$('familyCalendarDate').value=state.selected;$('familyCalendarEndDate').value=state.selected;chooseOwners(['family']);$('familyCalendarAllDay').checked=false;
  $('familyCalendarEditorHeading').textContent='새 일정 등록';setTimesVisible();setEditor(true);
 }
 function beginEdit(id){
@@ -40,7 +53,8 @@ function beginEdit(id){
  state.editing=id;form.reset();
  $('familyCalendarTitle').value=event.title||'';
  $('familyCalendarDate').value=event.date;
- $('familyCalendarOwner').value=owners[event.owner]?event.owner:'family';
+ $('familyCalendarEndDate').value=event.endDate||event.date;
+ chooseOwners(eventOwners(event));
  $('familyCalendarAllDay').checked=!!event.allDay;
  $('familyCalendarStart').value=event.startTime||'';
  $('familyCalendarEnd').value=event.endTime||'';
@@ -57,7 +71,7 @@ function moveMonth(diff){
  state.selected=fmt(new Date(state.year,state.month,todayIsMonth?today.getDate():1));
  setEditor(false);render();
 }
-function eventsFor(day){return state.events.filter(e=>e.date===day).sort((a,b)=>{
+function eventsFor(day){return state.events.filter(e=>e.date<=day&&(e.endDate||e.date)>=day).sort((a,b)=>{
  const ta=a.allDay?'':a.startTime||'99:99',tb=b.allDay?'':b.startTime||'99:99';
  return ta.localeCompare(tb)||String(a.title).localeCompare(String(b.title));
 })}
@@ -76,7 +90,7 @@ function drawGrid(){
   b.setAttribute('aria-pressed',String(state.selected===day));
   const num=document.createElement('span');num.className='family-cal-daynum';num.textContent=String(d);b.append(num);
   const dots=document.createElement('span');dots.className='family-cal-dots';
-  const types=[...new Set(items.map(e=>e.owner))];
+  const types=[...new Set(items.flatMap(eventOwners))];
   types.slice(0,4).forEach(owner=>{const dot=document.createElement('span');dot.style.background=color(owner);dot.className='family-cal-dot';dots.append(dot)});
   b.append(dots);b.addEventListener('click',()=>selectDate(day));grid.append(b);
  }
@@ -90,11 +104,12 @@ function renderDay(){
  const items=eventsFor(state.selected);
  if(!items.length){list.innerHTML='<p class="empty">이 날짜에 등록된 일정이 없어요.</p>';return}
  for(const event of items){
-  const row=document.createElement('article');row.className='family-cal-event';row.style.setProperty('--family-cal-accent',color(event.owner));
+  const row=document.createElement('article');row.className='family-cal-event';row.style.setProperty('--family-cal-accent',color(eventOwners(event)[0]));
   const main=document.createElement('div');main.className='family-cal-event-main';
   const title=document.createElement('strong');title.textContent=event.title;
   const meta=document.createElement('div');meta.className='family-cal-event-meta';
-  meta.textContent=(event.allDay?'종일':event.startTime?(event.startTime+(event.endTime?' ~ '+event.endTime:'')):'시간 미지정')+' · '+label(event.owner);
+  const duration=event.endDate&&event.endDate!==event.date?event.date+' ~ '+event.endDate+' · ':'';
+  meta.textContent=duration+(event.allDay?'종일':event.startTime?(event.startTime+(event.endTime?' ~ '+event.endTime:'')):'시간 미지정')+' · '+eventOwners(event).map(label).join(' · ');
   main.append(title,meta);
   if(event.note){const note=document.createElement('p');note.className='family-cal-event-note';note.textContent=event.note;main.append(note)}
   const actions=document.createElement('div');actions.className='family-cal-event-actions';
@@ -128,15 +143,16 @@ $('familyCalendarAllDay').addEventListener('change',setTimesVisible);
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(!state.user||state.busy)return;
  const title=$('familyCalendarTitle').value.trim().slice(0,100);
- const date=$('familyCalendarDate').value,owner=$('familyCalendarOwner').value,allDay=$('familyCalendarAllDay').checked;
+ const date=$('familyCalendarDate').value,endDate=$('familyCalendarEndDate').value,selected=selectedOwners(),allDay=$('familyCalendarAllDay').checked;
  const startTime=allDay?'':$('familyCalendarStart').value,endTime=allDay?'':$('familyCalendarEnd').value;
  const note=$('familyCalendarNote').value.trim().slice(0,800);
- if(!title||!validDay(date)||!owners[owner]){showStatus('제목과 날짜를 확인해 주세요.',true);return}
- if(!allDay&&((startTime&&!validTime(startTime))||(endTime&&!validTime(endTime))||(endTime&&!startTime)||(startTime&&endTime&&endTime<startTime))){
+ if(!title||!validDay(date)||!validDay(endDate)||endDate<date){showStatus('제목과 시작일·종료일을 확인해 주세요. 종료일은 시작일 이후여야 해요.',true);return}
+ if(!selected.length){showStatus('일정 구성원을 한 명 이상 선택해 주세요.',true);return}
+ if(!allDay&&((startTime&&!validTime(startTime))||(endTime&&!validTime(endTime))||(endTime&&!startTime)||(date===endDate&&startTime&&endTime&&endTime<startTime))){
   showStatus('시간을 확인해 주세요. 종료 시간은 시작 시간 이후여야 해요.',true);return
  }
  setBusy(true);
- const value={sectionId:'family-calendar',type:'calendar_event',title,date,owner,allDay,startTime,endTime,note,updatedAt:serverTimestamp()};
+ const value={sectionId:'family-calendar',type:'calendar_event',title,date,endDate,owners:selected,owner:selected.length===1?selected[0]:'family',allDay,startTime,endTime,note,updatedAt:serverTimestamp()};
  try{
   if(state.editing){await updateDoc(doc(eventsRef,state.editing),value);showStatus('일정을 수정했어요.')}
   else{await addDoc(eventsRef,{...value,createdAt:serverTimestamp(),createdBy:state.user.uid});showStatus('새 일정을 등록했어요.')}
