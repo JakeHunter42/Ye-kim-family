@@ -194,6 +194,28 @@ body{font-size:16px;line-height:1.55}
 .family-topbar-status .status{font-size:10px}
 @media(max-width:550px){.family-topbar{gap:7px;padding:11px 9px}.family-topbar-title{font-size:clamp(15px,4.2vw,19px)}.family-topbar .managebtn{font-size:0;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%}.family-topbar .managebtn::before{content:"⚙";font-size:20px}.family-topbar .managebtn.active::before{content:"✓";font-size:19px}.family-topbar .iconbtn{width:36px;height:36px}}
 @media(max-width:365px){.family-topbar{gap:5px;padding:9px 7px}.family-topbar-title{font-size:14px}.family-topbar .live-clock-date{font-size:9px}.family-topbar .live-clock-time{font-size:12px}.family-topbar .managebtn,.family-topbar .iconbtn{width:32px;height:32px}.family-topbar .managebtn::before{font-size:18px}}
+
+/* Compact weather v2: temperature on left, subtle apparent temperature on right. */
+.family-weather{padding:9px 11px;margin:9px 0 12px;border-radius:15px}
+.family-weather-head{margin-bottom:5px;gap:7px}
+.family-weather-location{font-size:12px}
+.family-weather-refresh{font-size:11px;padding:4px 8px}
+.family-weather-days{gap:7px}
+.family-weather-day{padding:7px 9px;border-radius:10px}
+.family-weather-daytop{gap:4px;min-height:19px}
+.family-weather-dayname{font-size:12px;white-space:nowrap}
+.family-weather-icon{font-size:15px}
+.family-weather-condition{font-size:11px;color:#796e80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.family-weather-rain{font-size:11px;font-weight:750;color:#698caa;white-space:nowrap;margin-left:auto}
+.family-weather-values{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:5px;min-width:0}
+.family-weather-temp{display:flex;align-items:baseline;flex-wrap:nowrap;gap:3px;margin:0;white-space:nowrap}
+.family-weather-low,.family-weather-high{font-size:clamp(15px,3.3vw,19px)}
+.family-weather-separator{font-size:12px;color:#aaa0ae}
+.family-weather-feels{font-size:10px;line-height:1.35;color:#99919d;white-space:nowrap;text-align:right;flex-shrink:1;min-width:0}
+.family-weather-feels-value{display:block;color:#87808a;font-size:11px;font-weight:650}
+.family-weather-status{font-size:10px;margin:5px 0 0;line-height:1.2}
+@media(max-width:425px){.family-weather-day{padding:7px 6px}.family-weather-values{gap:3px}.family-weather-feels{font-size:9px}.family-weather-feels-value{font-size:10px}.family-weather-low,.family-weather-high{font-size:15px}.family-weather-rain{font-size:10px}}
+@media(max-width:350px){.family-weather-days{gap:4px}.family-weather-location{font-size:11px}.family-weather-day{padding:6px 4px}.family-weather-icon{font-size:13px}.family-weather-condition{display:none}.family-weather-low,.family-weather-high{font-size:14px}.family-weather-feels-value{font-size:9px}}
 </style></head><body><main class="shell">
 <header class="top family-topbar"><h1 class="family-topbar-title">휘규찬 데일리</h1><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><button type="button" id="adminToggle" class="managebtn" aria-pressed="false" aria-label="관리 모드">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></header><div class="family-topbar-status"><span id="topStatus" class="status">연결 확인 중</span></div>
 <section class="family-weather" aria-label="서울 강동구 성내동 오늘 내일 날씨"><div class="family-weather-head"><span class="family-weather-location">📍 서울 강동구 성내동 날씨</span><button id="familyWeatherRefresh" type="button" class="family-weather-refresh" aria-label="날씨 새로고침">↻ 새로고침</button></div><div id="familyWeatherDays" class="family-weather-days"><div class="family-weather-day"><div class="family-weather-daytop"><span class="family-weather-dayname">오늘</span><span class="family-weather-icon">🌤️</span></div><div class="family-weather-detail">날씨 불러오는 중…</div></div><div class="family-weather-day"><div class="family-weather-daytop"><span class="family-weather-dayname">내일</span><span class="family-weather-icon">🌤️</span></div><div class="family-weather-detail">날씨 불러오는 중…</div></div></div><p class="family-weather-status" id="familyWeatherStatus" role="status">성내동 기준 예보를 확인하고 있어요.</p></section>
@@ -887,4 +909,4 @@ $('clearReminders').addEventListener('click',()=>{if(!admin)return;const done=re
 $('seedDefaults').addEventListener('click',()=>{if(!admin)return;safe(async()=>{const existing=new Set(checks.map(x=>x.name));for(const name of ['등원 가방','아침 준비','옷 준비','물'])if(!existing.has(name))await addDoc(ref.checklist,{name,checked:false,createdAt:serverTimestamp()})})});
 $('importLocal').addEventListener('click',()=>{if(!admin)return;let a=[],b=[];try{a=JSON.parse(localStorage.getItem('family-checklist-v2')||'[]')}catch{}try{b=JSON.parse(localStorage.getItem('family-reminders-v1')||'[]')}catch{}a=Array.isArray(a)?a:[];b=Array.isArray(b)?b:[];if(!a.length&&!b.length)return alert('저장된 예전 기록이 없어요.');if(!confirm('예전 준비물과 알림장 기록을 가져올까요?'))return;safe(async()=>{const cn=new Set(checks.map(x=>x.name)),rn=new Set(reminders.map(x=>x.text+'|'+(x.date||'')));for(const x of a){const name=String(x?.name||'').trim().slice(0,60);if(name&&!cn.has(name)){cn.add(name);await addDoc(ref.checklist,{name,checked:!!x.checked,createdAt:serverTimestamp()})}}for(const x of b){const text=String(x?.text||'').trim().slice(0,200),date=/^\d{4}-\d{2}-\d{2}$/.test(x?.date||'')?x.date:'';if(text&&!rn.has(text+'|'+date)){rn.add(text+'|'+date);await addDoc(ref.reminders,{text,date,done:!!x.done,createdAt:serverTimestamp()})}}alert('가져오기를 완료했어요.')})});
 
-</script><script defer src="./weather.js?v=1"></script><script type="module" src="./calendar.js?v=3"></script><script type="module" src="./daycare.js"></script></body></html>
+</script><script defer src="./weather.js?v=2"></script><script type="module" src="./calendar.js?v=3"></script><script type="module" src="./daycare.js"></script></body></html>
