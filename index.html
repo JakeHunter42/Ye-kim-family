@@ -421,9 +421,9 @@ let mealMonthSelected='2026-11',mealMonthTouched=false;
 function autoWeekForMonth(month,weeks){
  const today=new Date();const nowMonth=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
  if(month!==nowMonth)return 0;
- const current=today.getDate(),index=weeks.findIndex(w=>w.firstDay<=current&&w.lastDay>=current);
- if(index>=0)return index;
- return current<(weeks[0]?.firstDay||1)?0:weeks.length-1;
+ const current=today.getDate();let index=0;
+ weeks.forEach((w,i)=>{if(w.firstDay<=current)index=i});
+ return index;
 }
 function buildApprovedWeeks(month,items){
  const rows=(Array.isArray(items)?items:[]).filter(x=>typeof x.date==='string'&&x.date.startsWith(month+'-')&&(x.mainDish||x.lunch)).sort((a,b)=>a.date.localeCompare(b.date));
@@ -467,7 +467,7 @@ function renderMealPrep(){
  if(mealSelected<0||mealSelected>=mealWeeks.length)mealSelected=approved?autoWeekForMonth(mealMonthSelected,mealWeeks):defaultMealWeek();
  mealWeeks.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'주';b.className=i===mealSelected?'active':'';b.setAttribute('aria-pressed',String(i===mealSelected));b.addEventListener('click',()=>{mealSelected=i;renderMealPrep()});tabs.append(b)});
  const week=mealWeeks[mealSelected],heading=document.createElement('p');heading.style.fontWeight='800';heading.textContent=week.range+' 점심 주찬';body.append(heading);
- const counts={m:0,t:0,f:0,s:0};
+ const counts={m:0,t:0,f:0,s:0,o:0};
  for(const [date,dish,protein,category] of week.days){counts[category]++;const row=document.createElement('div');row.className='meal-day';const [num,dayName]=date.split(' ');const header=document.createElement('div');header.className='meal-day-head';const d=document.createElement('strong');d.className='day';d.textContent=dayName;const dateLabel=document.createElement('span');dateLabel.className='meal-date-label';dateLabel.textContent='('+Number(mealMonthSelected.slice(5))+'월 '+num+'일)';header.append(d,dateLabel);const content=document.createElement('div');content.className='meal-lunch-info';content.textContent=dish;const note=document.createElement('div');note.className='meal-protein';const proteinValue=document.createElement('strong');proteinValue.className='meal-protein-value';proteinValue.textContent=protein;note.append(proteinValue);content.append(note);row.append(header,content);body.append(row)}
  const stats=document.createElement('div');stats.className='meal-stats';
  for(const [key,label] of [['m','육류'],['t','두부·달걀'],['f','생선']]){const cell=document.createElement('div');cell.className='meal-stat';const name=document.createElement('strong');name.className='meal-type';name.textContent=label;const n=document.createElement('span');n.className='meal-count';n.textContent=counts[key]+'회';cell.append(name,n);stats.append(cell)}
