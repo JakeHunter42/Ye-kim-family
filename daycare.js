@@ -2,7 +2,7 @@
 import {getApps,getApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,collection,doc,setDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import {getStorage,ref as storageRef,uploadBytes} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
+import {getStorage,ref as storageRef,uploadBytes,getBlob} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 
 const app=getApps().length?getApp():null;
@@ -47,7 +47,22 @@ function renderDocuments(){
   line.append(info);
   const b=document.createElement('button');b.className='softbtn';b.type='button';b.textContent='검토';
   b.addEventListener('click',()=>{state.documentId=item.id;state.month=item.month||defaultMonth;$('daycareMonth').value=state.month;const rows=Array.isArray(item.draftDays)?item.draftDays:makeEmptyMonth(state.month);state.draft=rows.map(x=>({...x}));renderReview()});
-  line.append(b);el.append(line);
+  line.append(b);
+  if(item.storagePath){
+   const download=document.createElement('button');download.className='softbtn';download.type='button';download.textContent='원본';
+   download.addEventListener('click',async()=>{
+    if(!state.user)return;
+    download.disabled=true;
+    try{
+     const blob=await getBlob(storageRef(storage,item.storagePath),6*1024*1024);
+     const url=URL.createObjectURL(blob),anchor=document.createElement('a');
+     anchor.href=url;anchor.download=item.fileName||'식단표';anchor.click();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }catch(e){raise(e)}finally{download.disabled=false}
+   });
+   line.append(download);
+  }
+  el.append(line);
  }
 }
 function renderReview(){
