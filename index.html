@@ -181,10 +181,23 @@ body{font-size:16px;line-height:1.55}
 .family-weather-detail strong{font-size:13px;color:#52495b;font-weight:850}
 .family-weather-status{font-size:11px;color:#97899c;margin:8px 0 0;line-height:1.5}
 @media(max-width:375px){.family-weather{padding:11px}.family-weather-days{gap:7px}.family-weather-day{padding:10px 8px}.family-weather-high,.family-weather-low{font-size:17px}.family-weather-detail{font-size:11px}}
+
+/* One compact, responsive title / date / account top bar. */
+.family-topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#ffffffed;border:1px solid #eee4ec;border-radius:17px;padding:11px 12px;box-shadow:0 7px 21px #644b5010;min-width:0}
+.family-topbar-title{font-size:clamp(16px,3.2vw,23px);font-weight:900;letter-spacing:-.065em;line-height:1.25;margin:0;white-space:nowrap;flex-shrink:1;min-width:0}
+.family-topbar .live-clock{margin:0 auto;min-width:0;white-space:nowrap;gap:0;align-items:center;text-align:center;flex-shrink:1}
+.family-topbar .live-clock-date{font-size:clamp(10px,1.75vw,12px);line-height:1.4}
+.family-topbar .live-clock-time{font-size:clamp(12px,2.3vw,16px);line-height:1.3}
+.family-topbar .managebtn{white-space:nowrap;flex-shrink:0;padding:10px 12px}
+.family-topbar .iconbtn{flex-shrink:0;width:37px;height:37px}
+.family-topbar-status{text-align:right;padding:2px 9px 0;line-height:1.25}
+.family-topbar-status .status{font-size:10px}
+@media(max-width:550px){.family-topbar{gap:7px;padding:11px 9px}.family-topbar-title{font-size:clamp(15px,4.2vw,19px)}.family-topbar .managebtn{font-size:0;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%}.family-topbar .managebtn::before{content:"⚙";font-size:20px}.family-topbar .managebtn.active::before{content:"✓";font-size:19px}.family-topbar .iconbtn{width:36px;height:36px}}
+@media(max-width:365px){.family-topbar{gap:5px;padding:9px 7px}.family-topbar-title{font-size:14px}.family-topbar .live-clock-date{font-size:9px}.family-topbar .live-clock-time{font-size:12px}.family-topbar .managebtn,.family-topbar .iconbtn{width:32px;height:32px}.family-topbar .managebtn::before{font-size:18px}}
 </style></head><body><main class="shell">
-<div class="top"><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><span id="topStatus" class="status">연결 확인 중</span><button type="button" id="adminToggle" class="managebtn" aria-pressed="false">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></div>
+<header class="top family-topbar"><h1 class="family-topbar-title">휘규찬 데일리</h1><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><button type="button" id="adminToggle" class="managebtn" aria-pressed="false" aria-label="관리 모드">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></header><div class="family-topbar-status"><span id="topStatus" class="status">연결 확인 중</span></div>
 <section class="family-weather" aria-label="서울 강동구 성내동 오늘 내일 날씨"><div class="family-weather-head"><span class="family-weather-location">📍 서울 강동구 성내동 날씨</span><button id="familyWeatherRefresh" type="button" class="family-weather-refresh" aria-label="날씨 새로고침">↻ 새로고침</button></div><div id="familyWeatherDays" class="family-weather-days"><div class="family-weather-day"><div class="family-weather-daytop"><span class="family-weather-dayname">오늘</span><span class="family-weather-icon">🌤️</span></div><div class="family-weather-detail">날씨 불러오는 중…</div></div><div class="family-weather-day"><div class="family-weather-daytop"><span class="family-weather-dayname">내일</span><span class="family-weather-icon">🌤️</span></div><div class="family-weather-detail">날씨 불러오는 중…</div></div></div><p class="family-weather-status" id="familyWeatherStatus" role="status">성내동 기준 예보를 확인하고 있어요.</p></section>
-<header class="hero"><div class="sun">🌤️</div><div class="eyebrow">OUR FAMILY ROUTINE</div><h1>휘규찬 데일리</h1><p>(준)휘 · 규(연) · (해)찬</p></header>
+
 <p id="adminNotice" class="admin-note hidden">⚙ 관리 모드: 모든 섹션의 제목·아이콘·설명 수정, 새 섹션 추가, 항목 편집·순서 변경과 알림장·준비물 체크 섹션 삭제 및 복원을 할 수 있어요. 완료 후 관리 모드를 꺼주세요. 로그인 계정으로 저장한 변경사항은 가족 모두에게 공유됩니다.</p>
 <div class="row add-section-bar admin-only"><button type="button" class="primary" id="addSection">＋ 새 섹션 추가</button><div id="restoreSections" class="row" style="flex-wrap:wrap"></div></div>
 <div class="collapse-toolbar"><button type="button" class="softbtn collapse-all-btn" id="collapseAllSections" aria-label="모든 섹션 접기">⌃ 모든 섹션 접기</button></div>
