@@ -1,0 +1,8 @@
+functions/node_modules/
+functions/.env
+functions/.env.*
+.env
+.env.*
+*.log
+.DS_Store
+!functions/.env.example
