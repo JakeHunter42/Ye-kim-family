@@ -124,6 +124,17 @@ body{font-size:16px;line-height:1.55}
 .family-cal-status.error{color:#b74461}
 @media(max-width:370px){.family-cal-grid{gap:2px}.family-cal-day{min-height:49px;padding:5px 0}.family-cal-controls{gap:4px}.family-cal-controls .softbtn{padding:8px 9px}.family-cal-legend{gap:8px}}
 .collapse-toolbar{display:flex;justify-content:flex-end;margin:0 2px 12px}.collapse-all-btn{font-size:14px;padding:10px 14px;border:1px solid #e6d9f0;background:#f5eefb}.collapse-all-btn:active{transform:translateY(1px)}
+.meal-lunch-label{font-size:12px;color:#88768f;font-weight:800;margin-bottom:3px}
+.meal-snack-box{margin-top:13px;padding:10px 11px;border-radius:11px;background:#f8f5fb;border:1px solid #eee7f3}
+.meal-snack-title{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:14px;color:#6a547d;margin-bottom:6px}
+.meal-snack-edit{border:0;background:#ece3f6;color:#72569a;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800}
+.meal-snack-line{display:grid;grid-template-columns:36px minmax(0,1fr);gap:7px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.meal-snack-line>span:first-child{color:#86738f;font-weight:800}
+.meal-snack-empty{color:#aa9aaf}
+.meal-snack-form{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e8dff0}
+.meal-snack-form label{display:grid;gap:5px;font-size:13px;font-weight:750;color:#756580}
+.meal-snack-form input{width:100%;min-width:0;border:1px solid #e6dce9;border-radius:9px;padding:10px;background:white;font-size:16px}
+.meal-snack-actions{display:flex;justify-content:flex-end;gap:7px}
 </style></head><body><main class="shell">
 <div class="top"><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><span id="topStatus" class="status">연결 확인 중</span><button type="button" id="adminToggle" class="managebtn" aria-pressed="false">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></div>
 <header class="hero"><div class="sun">🌤️</div><div class="eyebrow">OUR FAMILY ROUTINE</div><h1>휘규찬 데일리</h1><p>(준)휘 · 규(연) · (해)찬</p></header>
@@ -475,6 +486,7 @@ function defaultMealWeek(){
  return Math.max(0,Math.min(legacyMealWeeks.length-1,Math.floor(daysSinceFirst/7)));
 }
 let mealSelected=defaultMealWeek();
+let mealSnackEditorDate=null;
 let mealMonthSelected='2026-11',mealMonthTouched=false;
 function autoWeekForMonth(month,weeks){
  const today=new Date();const nowMonth=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
@@ -492,7 +504,7 @@ function buildApprovedWeeks(month,items){
   const monday=new Date(date);monday.setDate(date.getDate()-((day+6)%7));
   const key=monday.getFullYear()+'-'+String(monday.getMonth()+1).padStart(2,'0')+'-'+String(monday.getDate()).padStart(2,'0');
   if(!groups.has(key))groups.set(key,[]);
-  groups.get(key).push([date.getDate()+' '+names[day],String(x.mainDish||x.lunch||''),String(x.protein||'미확인'),['m','t','f','s','o'].includes(x.category)?x.category:'o']);
+  groups.get(key).push([date.getDate()+' '+names[day],String(x.mainDish||x.lunch||''),String(x.protein||'미확인'),['m','t','f','s','o'].includes(x.category)?x.category:'o',String(x.morningSnack||''),String(x.afternoonSnack||'')]);
  }
  return [...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,days])=>{
   const first=Number(days[0][0].split(' ')[0]),last=Number(days[days.length-1][0].split(' ')[0]);
@@ -511,6 +523,38 @@ window.addEventListener('daycare-meals-changed',()=>{
  if(!mealMonthTouched&&window.daycareApprovedMeals?.[month])mealMonthSelected=month;
  mealSelected=-1;renderMealPrep();
 });
+function renderMealSnack(date,morning,afternoon){
+ const box=document.createElement('div');box.className='meal-snack-box';
+ const title=document.createElement('div');title.className='meal-snack-title';
+ const heading=document.createElement('strong');heading.textContent='🍎 간식';title.append(heading);
+ if(loggedIn){
+  const edit=document.createElement('button');edit.type='button';edit.className='meal-snack-edit';edit.textContent='✎ 입력·수정';
+  edit.addEventListener('click',()=>{mealSnackEditorDate=mealSnackEditorDate===date?null:date;renderMealPrep()});
+  title.append(edit);
+ }
+ box.append(title);
+ for(const [key,value] of [['오전',morning],['오후',afternoon]]){
+  const line=document.createElement('div');line.className='meal-snack-line';
+  const label=document.createElement('span');label.textContent=key;
+  const val=document.createElement('span');val.textContent=value||'미등록';if(!value)val.className='meal-snack-empty';
+  line.append(label,val);box.append(line);
+ }
+ if(loggedIn&&mealSnackEditorDate===date){
+  const form=document.createElement('form');form.className='meal-snack-form';
+  const field=(name,value)=>{const label=document.createElement('label');label.textContent=name;const input=document.createElement('input');input.maxLength=180;input.value=value;label.append(input);form.append(label);return input};
+  const am=field('오전 간식',morning),pm=field('오후 간식',afternoon);
+  const actions=document.createElement('div');actions.className='meal-snack-actions';
+  const save=document.createElement('button');save.type='submit';save.className='primary';save.textContent='저장';
+  const cancel=document.createElement('button');cancel.type='button';cancel.className='softbtn';cancel.textContent='취소';
+  cancel.addEventListener('click',()=>{mealSnackEditorDate=null;renderMealPrep()});
+  actions.append(save,cancel);form.append(actions);
+  form.addEventListener('submit',ev=>{ev.preventDefault();save.disabled=true;
+   safe(async()=>{await window.familyApi.saveMealSnack(date,am.value.trim().slice(0,180),pm.value.trim().slice(0,180));mealSnackEditorDate=null;renderMealPrep()})
+    .finally(()=>{if(save.isConnected)save.disabled=false});
+  });box.append(form);
+ }
+ return box;
+}
 function renderMealPrep(){
  const tabs=$('mealWeekTabs'),body=$('mealWeekContent'),monthSelect=$('mealMonthSelect');tabs.replaceChildren();body.replaceChildren();
  const months=mealAvailableMonths();
@@ -526,7 +570,27 @@ function renderMealPrep(){
  mealWeeks.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'주';b.className=i===mealSelected?'active':'';b.setAttribute('aria-pressed',String(i===mealSelected));b.addEventListener('click',()=>{mealSelected=i;renderMealPrep()});tabs.append(b)});
  const week=mealWeeks[mealSelected],heading=document.createElement('p');heading.style.fontWeight='800';heading.textContent=week.range+' 점심 주찬';body.append(heading);
  const counts={m:0,t:0,f:0,s:0,o:0};
- for(const [date,dish,protein,category] of week.days){counts[category]++;const row=document.createElement('div');row.className='meal-day';const [num,dayName]=date.split(' ');const header=document.createElement('div');header.className='meal-day-head';const d=document.createElement('strong');d.className='day';d.textContent=dayName;const dateLabel=document.createElement('span');dateLabel.className='meal-date-label';dateLabel.textContent='('+Number(mealMonthSelected.slice(5))+'월 '+num+'일)';header.append(d,dateLabel);const content=document.createElement('div');content.className='meal-lunch-info';content.textContent=dish;const note=document.createElement('div');note.className='meal-protein';const proteinValue=document.createElement('strong');proteinValue.className='meal-protein-value';proteinValue.textContent=protein;note.append(proteinValue);content.append(note);row.append(header,content);body.append(row)}
+ for(const [date,dish,protein,category,morningFromPlan,afternoonFromPlan] of week.days){
+  counts[category]=(counts[category]||0)+1;
+  const row=document.createElement('div');row.className='meal-day';
+  const [num,dayName]=date.split(' ');
+  const fullDate=mealMonthSelected+'-'+String(num).padStart(2,'0');
+  const snack=extraItems.find(x=>x.sectionId==='mealprep-snacks'&&x.snackDate===fullDate);
+  const morning=snack?String(snack.morningSnack||''):String(morningFromPlan||'');
+  const afternoon=snack?String(snack.afternoonSnack||''):String(afternoonFromPlan||'');
+  const header=document.createElement('div');header.className='meal-day-head';
+  const d=document.createElement('strong');d.className='day';d.textContent=dayName;
+  const dateLabel=document.createElement('span');dateLabel.className='meal-date-label';dateLabel.textContent='('+Number(mealMonthSelected.slice(5))+'월 '+num+'일)';
+  header.append(d,dateLabel);
+  const content=document.createElement('div');content.className='meal-lunch-info';
+  const lunchLabel=document.createElement('div');lunchLabel.className='meal-lunch-label';lunchLabel.textContent='점심 주찬';
+  const dishName=document.createElement('div');dishName.textContent=dish;
+  const note=document.createElement('div');note.className='meal-protein';
+  const proteinValue=document.createElement('strong');proteinValue.className='meal-protein-value';proteinValue.textContent=protein;note.append(proteinValue);
+  content.append(lunchLabel,dishName,note);
+  content.append(renderMealSnack(fullDate,morning,afternoon));
+  row.append(header,content);body.append(row);
+ }
  const stats=document.createElement('div');stats.className='meal-stats';
  for(const [key,label] of [['m','육류'],['t','두부·달걀'],['f','생선']]){const cell=document.createElement('div');cell.className='meal-stat';const name=document.createElement('strong');name.className='meal-type';name.textContent=label;const n=document.createElement('span');n.className='meal-count';n.textContent=counts[key]+'회';cell.append(name,n);stats.append(cell)}
  body.append(stats);
@@ -599,11 +663,18 @@ window.familyApi={
  addHealth:(sectionId,data)=>addDoc(ref.extra,{sectionId,...data,createdAt:serverTimestamp()}),
  updateExtra:(id,changes)=>updateDoc(doc(ref.extra,id),changes),
  deleteExtra:id=>deleteDoc(doc(ref.extra,id)),
+ saveMealSnack:async(date,morningSnack,afternoonSnack)=>{
+  const existing=extraItems.find(x=>x.sectionId==='mealprep-snacks'&&x.snackDate===date);
+  if(!morningSnack&&!afternoonSnack){if(existing)await deleteDoc(doc(ref.extra,existing.id));return}
+  const data={sectionId:'mealprep-snacks',snackDate:date,morningSnack,afternoonSnack,updatedAt:serverTimestamp()};
+  if(existing)await updateDoc(doc(ref.extra,existing.id),data);
+  else await addDoc(ref.extra,{...data,createdAt:serverTimestamp()});
+ },
  swapSchedule
 };
 async function updateLayout(order){return setDoc(layoutRef,{sections:order},{merge:true})}
 async function swapSchedule(a,b){/* adjacent items can also have different times: swap their displayed positions by swapping time and order */const batch=writeBatch(db);batch.update(doc(ref.schedule,a.id),{time:b.time,order:b.order??0});batch.update(doc(ref.schedule,b.id),{time:a.time,order:a.order??0});await batch.commit()}
-function cleanup(){guestbookPages.clear();healthEditors.clear();noticeEditorOpen.clear();reminderPage=1;for(const stop of unsub)stop();unsub=[];checks=[];reminders=[];schedule=[];extraItems=[];loggedIn=false;setAdmin(false);renderAll()}
+function cleanup(){mealSnackEditorDate=null;guestbookPages.clear();healthEditors.clear();noticeEditorOpen.clear();reminderPage=1;for(const stop of unsub)stop();unsub=[];checks=[];reminders=[];schedule=[];extraItems=[];loggedIn=false;setAdmin(false);renderAll()}
 function connect(){
  for(const kind of ['checklist','reminders','schedule','extra']){
   unsub.push(onSnapshot(ref[kind],snap=>{
