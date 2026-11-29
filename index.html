@@ -391,7 +391,17 @@ function renderReminders(){
 }
 
 const mealWeeks=[{"range":"11/2–6","days":[["2 월","소불고기","쇠고기","m"],["3 화","닭살간장조림","닭고기","m"],["4 수","두부소보로채소덮밥","두부","t"],["5 목","돈육장조림","돼지고기","m"],["6 금","삼색달걀말이","달걀","t"]],"tip":"육류 3일, 두부·달걀 2일. 저녁에는 생선과 다양한 채소를 고려해 보세요.","recommendations":[["대구살찜 · 브로콜리","대구살, 브로콜리, 당근"],["두부채소전","두부, 애호박, 당근"],["닭고기 단호박찜","닭고기, 단호박, 양파"],["연어구이 · 감자매시","연어, 감자, 브로콜리"],["소고기채소완자","소고기, 당근, 버섯"]]},{"range":"11/9–13","days":[["9 월","닭갈비","닭고기","m"],["10 화","소고기배추찜","쇠고기","m"],["11 수","돈육파인애플볶음밥","돼지고기","m"],["12 목","채소오리구이","오리고기","m"],["13 금","새우살채소볶음","새우","s"]],"tip":"육류 중심 메뉴가 많은 주예요. 저녁에는 두부·달걀 또는 생선 활용을 고려해 보세요.","recommendations":[["흰살생선채소찜","대구살, 애호박, 당근"],["두부달걀찜","두부, 달걀, 브로콜리"],["연어감자구이","연어, 감자, 양파"],["버섯두부완자","두부, 버섯, 당근"],["닭고기단호박찜","닭고기, 단호박, 브로콜리"]]},{"range":"11/16–20","days":[["16 월","돈육 요리","돼지고기","m"],["17 화","닭다리살스테이크","닭고기","m"],["18 수","오징어덮밥","오징어","s"],["19 목","메추리알장조림","메추리알","t"],["20 금","두부구이","두부","t"]],"tip":"육류와 두부·달걀, 오징어가 섞인 주예요. 생선과 다른 채소 요리를 고려해 보세요.","recommendations":[["연어채소구이","연어, 애호박, 당근"],["두부버섯전","두부, 버섯, 당근"],["소고기단호박볶음","소고기, 단호박, 양파"],["흰살생선감자찜","대구살, 감자, 브로콜리"],["닭고기채소완자","닭고기, 당근, 애호박"]]},{"range":"11/23–27","days":[["23 월","로제찜닭","닭고기","m"],["24 화","과일양념돈불고기","돼지고기","m"],["25 수","새우카레 · 미니돈까스","새우·돼지고기","m"],["26 목","소고기파프리카볶음","쇠고기","m"],["27 금","달걀찜","달걀","t"]],"tip":"육류 중심 4일, 달걀 1일. 집에서는 생선·두부와 다양한 채소를 활용해 보세요.","recommendations":[["연어구이 · 브로콜리찜","연어, 브로콜리, 감자"],["두부애호박전","두부, 애호박, 당근"],["닭고기단호박찜","닭고기, 단호박, 양파"],["흰살생선찜 · 채소밥","대구살, 당근, 애호박"],["두부버섯완자","두부, 버섯, 브로콜리"]]},{"range":"11/30","days":[["30 월","닭살소금구이","닭고기","m"]],"tip":"11월 마지막 주는 월요일만 확인돼요. 나머지 요일은 12월 식단표가 올라와야 분석할 수 있어요.","recommendations":[["두부채소전 · 감자","두부, 애호박, 당근, 감자"]]}];
-let mealSelected=3;
+function defaultMealWeek(){
+ const today=new Date();
+ const firstWeek=new Date(2026,10,2);
+ const lastWeek=new Date(2026,10,30);
+ const todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+ const daysSinceFirst=Math.floor((todayStart-firstWeek)/86400000);
+ if(todayStart<firstWeek)return 0;
+ if(todayStart>=lastWeek)return mealWeeks.length-1;
+ return Math.max(0,Math.min(mealWeeks.length-1,Math.floor(daysSinceFirst/7)));
+}
+let mealSelected=defaultMealWeek();
 function renderMealPrep(){
  const tabs=$('mealWeekTabs'),body=$('mealWeekContent');tabs.replaceChildren();body.replaceChildren();
  mealWeeks.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'주';b.className=i===mealSelected?'active':'';b.setAttribute('aria-pressed',String(i===mealSelected));b.addEventListener('click',()=>{mealSelected=i;renderMealPrep()});tabs.append(b)});
