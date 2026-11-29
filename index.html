@@ -163,8 +163,27 @@ body{font-size:16px;line-height:1.55}
 .meal-source-top button{background:#fff;color:#382c42;border:0;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:800}
 .meal-source-view img{max-width:100%;max-height:calc(95vh - 63px);object-fit:contain;background:white;border-radius:9px}
 @media(max-width:370px){.meal-day{grid-template-columns:58px minmax(0,1fr)!important;gap:5px!important}.meal-day .meal-lunch-info{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.meal-day .meal-snack-box{padding:7px 6px}}
+
+/* Fixed Seongnae-dong weather forecast (today / tomorrow). */
+.family-weather{background:#ffffffd9;border:1px solid #ebe3ed;border-radius:19px;padding:13px 14px;box-shadow:0 8px 23px #644b5010;margin:12px 0 18px}
+.family-weather-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.family-weather-location{font-size:14px;font-weight:850;color:#655474}
+.family-weather-refresh{border:1px solid #e4d8ef;border-radius:9px;background:#f7f2fb;color:#765d94;font-size:12px;font-weight:750;padding:6px 10px;flex-shrink:0}
+.family-weather-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.family-weather-day{background:#faf7fd;border:1px solid #efe7f3;border-radius:13px;padding:11px 10px;min-width:0}
+.family-weather-daytop{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.family-weather-dayname{font-size:14px;font-weight:850;color:#655274}
+.family-weather-icon{font-size:22px;line-height:1}
+.family-weather-temp{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin:9px 0 7px}
+.family-weather-low{color:#618cba;font-size:19px;font-weight:850;letter-spacing:-.04em}
+.family-weather-high{color:#c76f6a;font-size:19px;font-weight:850;letter-spacing:-.04em}
+.family-weather-detail{font-size:12px;color:#756a7d;line-height:1.7;overflow-wrap:anywhere}
+.family-weather-detail strong{font-size:13px;color:#52495b;font-weight:850}
+.family-weather-status{font-size:11px;color:#97899c;margin:8px 0 0;line-height:1.5}
+@media(max-width:375px){.family-weather{padding:11px}.family-weather-days{gap:7px}.family-weather-day{padding:10px 8px}.family-weather-high,.family-weather-low{font-size:17px}.family-weather-detail{font-size:11px}}
 </style></head><body><main class="shell">
 <div class="top"><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><span id="topStatus" class="status">연결 확인 중</span><button type="button" id="adminToggle" class="managebtn" aria-pressed="false">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></div>
+<section class="family-weather" aria-label="서울 강동구 성내동 오늘 내일 날씨"><div class="family-weather-head"><span class="family-weather-location">📍 서울 강동구 성내동 날씨</span><button id="familyWeatherRefresh" type="button" class="family-weather-refresh" aria-label="날씨 새로고침">↻ 새로고침</button></div><div id="familyWeatherDays" class="family-weather-days"><div class="family-weather-day"><div class="family-weather-daytop"><span class="family-weather-dayname">오늘</span><span class="family-weather-icon">🌤️</span></div><div class="family-weather-detail">날씨 불러오는 중…</div></div><div class="family-weather-day"><div class="family-weather-daytop"><span class="family-weather-dayname">내일</span><span class="family-weather-icon">🌤️</span></div><div class="family-weather-detail">날씨 불러오는 중…</div></div></div><p class="family-weather-status" id="familyWeatherStatus" role="status">성내동 기준 예보를 확인하고 있어요.</p></section>
 <header class="hero"><div class="sun">🌤️</div><div class="eyebrow">OUR FAMILY ROUTINE</div><h1>휘규찬 데일리</h1><p>(준)휘 · 규(연) · (해)찬</p></header>
 <p id="adminNotice" class="admin-note hidden">⚙ 관리 모드: 모든 섹션의 제목·아이콘·설명 수정, 새 섹션 추가, 항목 편집·순서 변경과 알림장·준비물 체크 섹션 삭제 및 복원을 할 수 있어요. 완료 후 관리 모드를 꺼주세요. 로그인 계정으로 저장한 변경사항은 가족 모두에게 공유됩니다.</p>
 <div class="row add-section-bar admin-only"><button type="button" class="primary" id="addSection">＋ 새 섹션 추가</button><div id="restoreSections" class="row" style="flex-wrap:wrap"></div></div>
@@ -855,4 +874,4 @@ $('clearReminders').addEventListener('click',()=>{if(!admin)return;const done=re
 $('seedDefaults').addEventListener('click',()=>{if(!admin)return;safe(async()=>{const existing=new Set(checks.map(x=>x.name));for(const name of ['등원 가방','아침 준비','옷 준비','물'])if(!existing.has(name))await addDoc(ref.checklist,{name,checked:false,createdAt:serverTimestamp()})})});
 $('importLocal').addEventListener('click',()=>{if(!admin)return;let a=[],b=[];try{a=JSON.parse(localStorage.getItem('family-checklist-v2')||'[]')}catch{}try{b=JSON.parse(localStorage.getItem('family-reminders-v1')||'[]')}catch{}a=Array.isArray(a)?a:[];b=Array.isArray(b)?b:[];if(!a.length&&!b.length)return alert('저장된 예전 기록이 없어요.');if(!confirm('예전 준비물과 알림장 기록을 가져올까요?'))return;safe(async()=>{const cn=new Set(checks.map(x=>x.name)),rn=new Set(reminders.map(x=>x.text+'|'+(x.date||'')));for(const x of a){const name=String(x?.name||'').trim().slice(0,60);if(name&&!cn.has(name)){cn.add(name);await addDoc(ref.checklist,{name,checked:!!x.checked,createdAt:serverTimestamp()})}}for(const x of b){const text=String(x?.text||'').trim().slice(0,200),date=/^\d{4}-\d{2}-\d{2}$/.test(x?.date||'')?x.date:'';if(text&&!rn.has(text+'|'+date)){rn.add(text+'|'+date);await addDoc(ref.reminders,{text,date,done:!!x.done,createdAt:serverTimestamp()})}}alert('가져오기를 완료했어요.')})});
 
-</script><script type="module" src="./calendar.js?v=3"></script><script type="module" src="./daycare.js"></script></body></html>
+</script><script defer src="./weather.js?v=1"></script><script type="module" src="./calendar.js?v=3"></script><script type="module" src="./daycare.js"></script></body></html>
