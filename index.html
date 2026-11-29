@@ -413,8 +413,8 @@ function defaultMealWeek(){
  const todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate());
  const daysSinceFirst=Math.floor((todayStart-firstWeek)/86400000);
  if(todayStart<firstWeek)return 0;
- if(todayStart>=lastWeek)return mealWeeks.length-1;
- return Math.max(0,Math.min(mealWeeks.length-1,Math.floor(daysSinceFirst/7)));
+ if(todayStart>=lastWeek)return legacyMealWeeks.length-1;
+ return Math.max(0,Math.min(legacyMealWeeks.length-1,Math.floor(daysSinceFirst/7)));
 }
 let mealSelected=defaultMealWeek();
 let mealMonthSelected='2026-11',mealMonthTouched=false;
