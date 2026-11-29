@@ -151,6 +151,10 @@ body{font-size:16px;line-height:1.55}
 .meal-source-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .meal-source-controls .softbtn{font-size:13px;padding:9px 11px}
 .meal-source-input{max-width:100%;font-size:13px}
+.meal-source-admin{width:100%;display:grid;gap:8px;padding:12px;border-radius:12px;background:#faf6fc;border:1px solid #e9dfef;font-size:13px;font-weight:750;color:#766481}
+.meal-source-admin input[type=month]{width:max-content;max-width:100%;border:1px solid #ded2e6;border-radius:9px;padding:8px;background:white;font-size:15px}
+.meal-source-admin small{font-size:12px;color:#85748a;font-weight:500;line-height:1.5}
+.meal-source-admin .primary{justify-self:start}
 .meal-source-message{font-size:12px;color:#806f86;line-height:1.5;width:100%;margin:0}
 .meal-source-modal{position:fixed;inset:0;z-index:999;background:#180d1dce;display:flex;align-items:center;justify-content:center;padding:18px}
 .meal-source-modal.hidden{display:none}
@@ -168,13 +172,14 @@ body{font-size:16px;line-height:1.55}
 <div id="sections">
 <section class="panel" data-section="reminders"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="remindersHeading">📌 알림장</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only edit-section" data-edit-section="reminders" aria-label="알림장 섹션 편집">✎ 편집</button><button type="button" class="smicon admin-only" data-hide-core="reminders" aria-label="알림장 섹션 삭제">삭제</button><div class="updown admin-only"><button class="smicon moveup" title="위로 이동" aria-label="알림장 위로 이동">↑</button><button class="smicon movedown" title="아래로 이동" aria-label="알림장 아래로 이동">↓</button></div></div><div class="preview reminder-preview" id="reminderPreview">예정된 알림을 확인하려면 로그인해 주세요.</div><div class="sectioncontent"><p class="schedule-desc" id="remindersDescription"></p><div class="reminder-month-nav"><button id="reminderPrevYear" type="button" aria-label="이전 연도">‹</button><strong id="reminderYearLabel"></strong><button id="reminderNextYear" type="button" aria-label="다음 연도">›</button><button id="reminderGoToday" type="button" aria-label="오늘의 연도와 월로 이동">오늘</button></div><div class="reminder-months" id="reminderMonths" role="group" aria-label="월별 알림장 기록"></div><p class="reminder-month-note">날짜가 없는 메모는 작성한 달에 표시돼요.</p><div id="reminders" class="reminders"></div><nav id="reminderPager" class="guestbook-pager hidden" aria-label="알림장 페이지 이동"></nav><div class="reminder-toolbar"><button type="button" class="softbtn" id="toggleCompletedReminders" aria-pressed="false">✓ 완료항목 숨기기</button><button type="button" class="primary" id="openReminderWriter">✎ 작성하기</button></div><div id="reminderWriter" class="reminder-form-panel hidden"><form class="form" id="reminderForm"><input id="reminderText" class="wide" maxlength="200" required placeholder="새 일정 또는 메모 입력" aria-label="새 알림 내용"><input id="reminderDate" type="date" aria-label="알림 날짜 (선택)"><button class="primary" id="saveReminder" type="submit">+ 기록</button><button type="button" class="softbtn" id="cancelReminder">취소</button></form></div><div class="admin-block admin-only"><div class="row between" style="margin-top:10px"><span class="muted">완료된 기록 정리</span><button type="button" class="softbtn" id="clearReminders">완료 정리</button></div></div></div></section>
 <section class="panel" data-section="calendar"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="calendarHeading">📅 가족 캘린더</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only" data-edit-section="calendar" aria-label="캘린더 섹션 편집">✎ 편집</button><button type="button" class="smicon admin-only" data-hide-core="calendar" aria-label="캘린더 섹션 숨기기">삭제</button><div class="updown admin-only"><button class="smicon moveup" title="위로 이동">↑</button><button class="smicon movedown" title="아래로 이동">↓</button></div></div><p class="preview" id="familyCalendarPreview">로그인 후 가족 일정을 확인해 주세요.</p><div class="sectioncontent"><p class="schedule-desc" id="calendarDescription"></p><div class="family-cal-controls"><button id="familyCalendarPrev" class="softbtn" type="button" aria-label="이전 달">‹ 이전</button><strong id="familyCalendarMonth"></strong><div class="row"><button id="familyCalendarToday" class="softbtn" type="button">오늘</button><button id="familyCalendarNext" class="softbtn" type="button" aria-label="다음 달">다음 ›</button></div></div><div id="familyCalendarFilters" class="family-cal-filters" role="group" aria-label="표시할 가족 구성원"><button type="button" class="active" data-cal-filter="all" aria-pressed="true">전체</button><button type="button" data-cal-filter="hae" aria-pressed="false">해찬</button><button type="button" data-cal-filter="mom" aria-pressed="false">규연</button><button type="button" data-cal-filter="jun" aria-pressed="false">준휘</button></div><div id="familyCalendarGrid" class="family-cal-grid" aria-label="월간 가족 캘린더"></div><div class="family-cal-legend"><span><i style="background:#df91a7"></i>해찬</span><span><i style="background:#a68ac7"></i>규연</span><span><i style="background:#7da3d6"></i>준휘</span><span><i style="background:#73b79a"></i>가족 공통</span></div><div class="family-cal-dayline"><strong id="familyCalendarSelected"></strong><button id="familyCalendarOpen" type="button" class="primary hidden">＋ 일정 추가</button></div><div id="familyCalendarEvents" class="family-cal-events"></div><p id="familyCalendarStatus" class="family-cal-status" role="status"></p><div id="familyCalendarEditor" class="family-cal-editor hidden"><strong id="familyCalendarEditorHeading">새 일정 등록</strong><form id="familyCalendarForm" class="family-cal-editor" style="margin:0;padding:0;background:none"><label>일정 제목<input id="familyCalendarTitle" type="text" maxlength="100" required placeholder="예: 해찬 병원 방문"></label><div class="family-cal-time-row"><label>시작일<input id="familyCalendarDate" type="date" required></label><label>종료일<input id="familyCalendarEndDate" type="date" required></label></div><fieldset class="family-cal-participants"><legend>일정 구성원 (복수 선택 가능)</legend><div class="family-cal-owner-grid"><label><input type="checkbox" name="familyCalendarParticipant" value="hae"> 해찬</label><label><input type="checkbox" name="familyCalendarParticipant" value="mom"> 규연</label><label><input type="checkbox" name="familyCalendarParticipant" value="jun"> 준휘</label><label><input type="checkbox" name="familyCalendarParticipant" value="family" checked> 가족 공통</label></div></fieldset><label class="family-cal-all-day"><input id="familyCalendarAllDay" type="checkbox">종일 일정</label><div class="family-cal-time-row" id="familyCalendarTimes"><label>시작 시간<input id="familyCalendarStart" type="time"></label><label>종료 시간<input id="familyCalendarEnd" type="time"></label></div><label>메모 (선택)<textarea id="familyCalendarNote" maxlength="800" rows="2" placeholder="장소 또는 준비사항"></textarea></label><div class="family-cal-form-actions"><button id="familyCalendarCancel" type="button" class="softbtn">취소</button><button class="primary" type="submit">일정 저장</button></div></form></div></div></section>
-<section class="panel" data-section="mealprep"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="mealprepHeading">🍱 해찬 주간 Meal Prep</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only" data-edit-section="mealprep">✎ 편집</button><button type="button" class="smicon admin-only" data-hide-core="mealprep">삭제</button><div class="updown admin-only"><button class="smicon moveup">↑</button><button class="smicon movedown">↓</button></div></div><p class="preview" id="mealprepPreview">2026년 11월 주차별 어린이집 점심 분석</p><div class="sectioncontent"><p class="schedule-desc" id="mealprepDescription"></p><div class="daycare-month-line"><strong>어린이집 점심 분석</strong><select id="mealMonthSelect" aria-label="Meal Prep 대상 월"></select></div><div id="mealWeekTabs" class="meal-tabs" role="group" aria-label="11월 주차 선택"></div><div id="mealWeekContent"></div><p class="meal-caption">제공된 식단표의 주요 주찬을 기준으로 분류했어요. 실제 섭취량이나 영양소 결핍을 뜻하지 않으며, 수산물과 생선은 구분해 집계해요.</p></div></section>
+<section class="panel" data-section="mealprep"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="mealprepHeading">🍱 해찬 주간 Meal Prep</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only" data-edit-section="mealprep">✎ 편집</button><button type="button" class="smicon admin-only" data-hide-core="mealprep">삭제</button><div class="updown admin-only"><button class="smicon moveup">↑</button><button class="smicon movedown">↓</button></div></div><p class="preview" id="mealprepPreview">2026년 11월 주차별 어린이집 점심 분석</p><div class="sectioncontent"><p class="schedule-desc" id="mealprepDescription"></p><div class="daycare-month-line"><strong>어린이집 점심 분석</strong><select id="mealMonthSelect" aria-label="Meal Prep 대상 월"></select></div><div id="mealSourceControls" class="meal-source-controls"></div><div id="mealWeekTabs" class="meal-tabs" role="group" aria-label="주차 선택"></div><div id="mealWeekContent"></div><p class="meal-caption">제공된 식단표의 주요 주찬을 기준으로 분류했어요. 실제 섭취량이나 영양소 결핍을 뜻하지 않으며, 수산물과 생선은 구분해 집계해요.</p></div></section>
 <section class="panel" data-section="daycare"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="daycareHeading">📂 어린이집 자료 관리</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only" data-edit-section="daycare">✎ 편집</button><button type="button" class="smicon admin-only" data-hide-core="daycare">삭제</button><div class="updown admin-only"><button class="smicon moveup">↑</button><button class="smicon movedown">↓</button></div></div><p class="preview">식단표 파일 등록 · 날짜별 메뉴 확인 · Meal Prep 반영</p><div class="sectioncontent"><p class="schedule-desc" id="daycareDescription"></p><div class="daycare-upload-box"><label>식단표 대상 월<input type="month" id="daycareMonth" aria-label="식단표 대상 월"></label><label>키즈노트 식단표 파일 (최대 6MB)<input type="file" id="daycareFile" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"></label><div class="daycare-upload-actions"><button type="button" class="primary" id="daycareUpload">⬆ 업로드 및 AI 분석</button><button type="button" class="softbtn" id="daycareManual">직접 입력·수정</button></div><p id="daycareStatus" class="daycare-status" role="status">로그인하면 자료를 등록할 수 있어요.</p><p class="meal-caption">이미지·PDF를 안전하게 보관하려면 Firebase Storage 규칙이 필요해요. AI 분석은 비공개 서버 함수 배포 후 작동합니다.</p></div><div class="daycare-review hidden" id="daycareReview"><h3 id="daycareReviewTitle">식단 검토</h3><p class="muted">주찬·단백질·전체 점심 메뉴를 확인해 주세요. 비어 있는 날짜는 저장하지 않아요.</p><div class="daycare-review-grid" id="daycareReviewRows"></div><div class="daycare-upload-actions" style="margin-top:12px"><button type="button" class="primary" id="daycareSave">✓ 확인 후 Meal Prep 반영</button><button type="button" class="softbtn" id="daycareCancel">취소</button></div></div><h3 style="margin-top:20px;font-size:16px">최근 자료</h3><div id="daycareDocuments" class="muted">로그인하면 확인할 수 있어요.</div></div></section>
 <section class="panel" data-section="schedule"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="scheduleHeading">🕰️ 하루 일과표</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only" id="editScheduleSection" data-edit-section="schedule" aria-label="일과표 섹션 제목 아이콘 설명 수정" title="일과표 섹션 정보 수정">✎ 편집</button><div class="updown admin-only"><button class="smicon moveup" title="위로 이동" aria-label="일과표 위로 이동">↑</button><button class="smicon movedown" title="아래로 이동" aria-label="일과표 아래로 이동">↓</button></div></div><p class="preview" id="schedulePreview">현재 시간 주변 일정을 간편하게 볼 수 있어요</p><div class="sectioncontent"><p class="schedule-desc" id="scheduleDescription">이름을 누르면 해당 가족의 일정만 볼 수 있어요.</p><div class="people"><button type="button" class="person" data-person="hae" aria-pressed="false"><span>🧒</span>해찬</button><button type="button" class="person" data-person="mom" aria-pressed="false"><span>👩</span>규연</button><button type="button" class="person" data-person="jun" aria-pressed="false"><span>👨</span>준휘</button></div><div class="viewtabs" role="group" aria-label="일과표 보기"><button id="compactView" class="active" type="button">간략 보기 · 3개</button><button id="fullView" type="button">전체 보기</button></div><p class="muted" id="scheduleHint">현재 시간에 가장 가까운 일정과 앞뒤 일정을 표시해요.</p><div class="timeline" id="timeline"></div><div class="admin-block admin-only"><form class="form" id="scheduleForm"><input id="scheduleTime" type="time" value="08:00" required aria-label="일정 시간"><select id="schedulePerson" aria-label="가족 선택"><option value="hae">해찬</option><option value="mom">규연</option><option value="jun">준휘</option></select><input id="scheduleEmoji" maxlength="8" placeholder="이모지" aria-label="이모지" value="📅"><input id="scheduleLabel" class="wide" maxlength="80" required placeholder="새 일정 내용"><button type="submit" class="primary">+ 일정 추가</button></form></div></div></section>
 <section class="panel" data-section="checklist"><div class="sectionhead"><button type="button" class="sectiontitle" aria-expanded="false"><span id="checklistHeading">🎒 준비물 체크</span><span class="chev">⌄</span></button><button type="button" class="smicon admin-only edit-section" data-edit-section="checklist" aria-label="준비물 섹션 편집">✎ 편집</button><button type="button" class="smicon admin-only" data-hide-core="checklist" aria-label="준비물 섹션 삭제">삭제</button><div class="updown admin-only"><button class="smicon moveup" title="위로 이동" aria-label="준비물 위로 이동">↑</button><button class="smicon movedown" title="아래로 이동" aria-label="준비물 아래로 이동">↓</button></div></div><p class="preview" id="checkPreview">준비물 확인하기</p><div class="sectioncontent"><p class="schedule-desc" id="checklistDescription"></p><div class="checks" id="checks"></div><div class="admin-block admin-only"><form class="form" id="addForm"><input id="newItem" maxlength="60" required placeholder="새 준비물 입력"><button type="submit" class="primary">+ 추가</button></form><div class="row between" style="margin-top:10px;flex-wrap:wrap"><button type="button" class="softbtn" id="seedDefaults">기본 준비물 추가</button><button type="button" class="softbtn" id="importLocal">예전 기록 가져오기</button><button type="button" class="softbtn" id="reset">체크 초기화</button></div></div></div></section>
 </div><footer class="foot">하루하루, 우리 가족의 소중한 루틴 ✨</footer></main>
 <div class="modalback" id="loginModal" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle">🔐 가족 로그인</h2><button type="button" id="loginClose" class="modalclose" aria-label="닫기">×</button></div><p id="authMessage" class="muted">Firebase 가족 계정으로 로그인해 주세요.</p><form id="loginForm" class="authform"><input id="loginEmail" type="email" autocomplete="username" required placeholder="이메일" aria-label="이메일"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="비밀번호" aria-label="비밀번호"><button class="primary" type="submit">로그인</button></form><div id="loggedIn" class="hidden"><p id="signedInAs" class="muted"></p><button class="softbtn" id="logoutBtn" type="button">로그아웃</button></div><p id="authError" class="status error" role="status"></p></div></div>
 <div class="modalback" id="scheduleSectionModal" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="scheduleSectionModalTitle"><div class="modalhead"><h2 id="scheduleSectionModalTitle">섹션 편집</h2><button type="button" id="scheduleSectionClose" class="modalclose" aria-label="닫기">×</button></div><form id="scheduleSectionForm" class="authform"><label class="edit-field">아이콘 (이모지)<input id="scheduleSectionIcon" maxlength="16" required placeholder="🕰️"></label><label class="edit-field">제목<input id="scheduleSectionTitle" maxlength="40" required placeholder="하루 일과표"></label><label class="edit-field">설명<textarea id="scheduleSectionDescription" maxlength="240" rows="3" placeholder="일과표 아래에 표시할 안내 문구"></textarea></label><p class="muted">수정한 제목·아이콘·설명은 두 휴대폰에 동기화돼요. 새 섹션은 체크리스트 형태로 생성돼요.</p><button type="submit" class="primary" id="scheduleSectionSave">변경사항 저장</button><p id="scheduleSectionError" class="status error" role="status"></p></form></div></div>
+<div id="mealSourceModal" class="meal-source-modal hidden" role="dialog" aria-modal="true" aria-label="월간 어린이집 식단표 이미지"><div class="meal-source-view"><div class="meal-source-top"><span id="mealSourceModalTitle">어린이집 식단표</span><button type="button" id="mealSourceModalClose">닫기 ✕</button></div><img id="mealSourceModalImage" alt="월간 어린이집 식단표 이미지"></div></div>
 <script>
 const persons={hae:'해찬',mom:'규연',jun:'준휘'};
 function noticeAuthorFromLogin(){
@@ -571,7 +576,8 @@ function buildApprovedWeeks(month,items){
  });
 }
 function mealAvailableMonths(){
- return [...new Set(['2026-11',...Object.keys(window.daycareApprovedMeals||{}).filter(x=>/^20\d\d-(0[1-9]|1[0-2])$/.test(x))])].sort().reverse();
+ const sources=extraItems.filter(x=>x.sectionId==='mealprep-source'&&typeof x.sourceMonth==='string').map(x=>x.sourceMonth);
+ return [...new Set(['2026-11',...sources,...Object.keys(window.daycareApprovedMeals||{})].filter(x=>/^20\d\d-(0[1-9]|1[0-2])$/.test(x)))].sort().reverse();
 }
 window.addEventListener('daycare-meals-changed',()=>{
  const now=new Date(),month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -610,6 +616,78 @@ function renderMealSnack(date,morning,afternoon){
  }
  return box;
 }
+function mealSourceFor(month){return extraItems.find(x=>x.sectionId==='mealprep-source'&&x.sourceMonth===month&&typeof x.sourceImage==='string')}
+function closeMealSource(){
+ $('mealSourceModal').classList.add('hidden');
+ $('mealSourceModalImage').removeAttribute('src');
+}
+function viewMealSource(){
+ const source=mealSourceFor(mealMonthSelected);
+ if(!loggedIn||!source){alert('이 달의 원본 식단표가 아직 등록되지 않았어요.');return}
+ if(!/^data:image\/jpeg;base64,/.test(source.sourceImage))return;
+ $('mealSourceModalTitle').textContent=Number(mealMonthSelected.slice(5))+'월 어린이집 식단표';
+ $('mealSourceModalImage').src=source.sourceImage;
+ $('mealSourceModal').classList.remove('hidden');
+}
+$('mealSourceModalClose').addEventListener('click',closeMealSource);
+$('mealSourceModal').addEventListener('click',event=>{if(event.target===$('mealSourceModal'))closeMealSource()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMealSource()});
+async function compressMealSource(file){
+ if(!file.type.startsWith('image/')||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG, WEBP 이미지만 업로드할 수 있어요.');
+ if(file.size>15*1024*1024)throw Error('15MB 이하의 이미지를 선택해 주세요.');
+ const url=URL.createObjectURL(file),img=new Image();
+ try{
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('이미지를 불러오지 못했어요.'));img.src=url});
+  if(!img.naturalWidth||!img.naturalHeight)throw Error('이미지가 올바르지 않아요.');
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('이미지 변환을 지원하지 않는 브라우저예요.');
+  let scale=Math.min(1,1900/Math.max(img.naturalWidth,img.naturalHeight));
+  for(let i=0;i<8;i++){
+   canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+   canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   const quality=i<3?.82-i*.11:.64;
+   const data=canvas.toDataURL('image/jpeg',quality);
+   if(data.length<750000)return data;
+   scale*=.82;
+  }
+  throw Error('식단표 이미지가 너무 커요. 크기를 줄여 다시 시도해 주세요.');
+ }finally{URL.revokeObjectURL(url)}
+}
+function renderMealSourceControls(){
+ const root=$('mealSourceControls');root.replaceChildren();
+ const source=mealSourceFor(mealMonthSelected);
+ if(loggedIn){
+  const view=document.createElement('button');view.className='softbtn';view.type='button';
+  view.textContent=source?'🖼 원본 식단표 보기':'🖼 원본 식단표 미등록';
+  view.disabled=!source;
+  view.addEventListener('click',viewMealSource);root.append(view);
+ }
+ if(admin&&loggedIn){
+  const label=document.createElement('label');label.className='meal-source-admin';
+  const name=document.createElement('span');name.textContent='원본 식단표 월별 등록';
+  const month=document.createElement('input');month.type='month';month.value=mealMonthSelected;month.min='2020-01';month.max='2099-12';
+  const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.className='meal-source-input';
+  const save=document.createElement('button');save.type='button';save.className='primary';save.textContent=source?'이미지 교체':'이미지 업로드';
+  const status=document.createElement('p');status.className='meal-source-message';
+  const hint=document.createElement('small');hint.textContent='원본 파일은 크기를 줄여 가족 Firebase에 보관해요. 공개 GitHub에는 저장하지 않아요.';
+  save.addEventListener('click',()=>safe(async()=>{
+   const chosenMonth=month.value, file=input.files?.[0];
+   if(!/^20\d\d-(0[1-9]|1[0-2])$/.test(chosenMonth))throw Error('올바른 월을 선택해 주세요.');
+   if(!file)throw Error('먼저 원본 이미지를 선택해 주세요.');
+   save.disabled=true;status.textContent='이미지 변환 및 저장 중…';
+   try{
+    const image=await compressMealSource(file);
+    await window.familyApi.saveMealSource(chosenMonth,image);
+    mealMonthSelected=chosenMonth;mealMonthTouched=true;mealSelected=-1;
+    status.textContent='원본 식단표를 저장했어요.';
+    renderMealPrep();
+   }catch(e){status.textContent='오류: '+e.message;throw e}
+   finally{if(save.isConnected)save.disabled=false}
+  }));
+  label.append(name,month,input,save,hint,status);root.append(label);
+ }
+}
 function renderMealPrep(){
  const tabs=$('mealWeekTabs'),body=$('mealWeekContent'),monthSelect=$('mealMonthSelect');tabs.replaceChildren();body.replaceChildren();
  const months=mealAvailableMonths();
@@ -619,7 +697,8 @@ function renderMealPrep(){
  monthSelect.value=mealMonthSelected;
  monthSelect.onchange=()=>{mealMonthSelected=monthSelect.value;mealMonthTouched=true;mealSelected=-1;renderMealPrep()};
  const approved=window.daycareApprovedMeals?.[mealMonthSelected];
- const mealWeeks=approved?buildApprovedWeeks(mealMonthSelected,approved.days):legacyMealWeeks;
+ const mealWeeks=approved?buildApprovedWeeks(mealMonthSelected,approved.days):mealMonthSelected==='2026-11'?legacyMealWeeks:[];
+ renderMealSourceControls();
  if(!mealWeeks.length){body.innerHTML='<p class="empty">등록된 점심 메뉴가 없어요. 어린이집 자료 관리에서 식단을 확인해 주세요.</p>';$('mealprepPreview').textContent='등록된 점심 메뉴가 없어요';return}
  if(mealSelected<0||mealSelected>=mealWeeks.length)mealSelected=approved?autoWeekForMonth(mealMonthSelected,mealWeeks):defaultMealWeek();
  mealWeeks.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'주';b.className=i===mealSelected?'active':'';b.setAttribute('aria-pressed',String(i===mealSelected));b.addEventListener('click',()=>{mealSelected=i;renderMealPrep()});tabs.append(b)});
@@ -719,6 +798,13 @@ window.familyApi={
  addHealth:(sectionId,data)=>addDoc(ref.extra,{sectionId,...data,createdAt:serverTimestamp()}),
  updateExtra:(id,changes)=>updateDoc(doc(ref.extra,id),changes),
  deleteExtra:id=>deleteDoc(doc(ref.extra,id)),
+ saveMealSource:async(month,sourceImage)=>{
+  if(!/^20\d\d-(0[1-9]|1[0-2])$/.test(month)||!/^data:image\/jpeg;base64,/.test(sourceImage)||sourceImage.length>750000)throw Error('식단표 이미지 또는 월을 확인해 주세요.');
+  const existing=extraItems.find(x=>x.sectionId==='mealprep-source'&&x.sourceMonth===month);
+  const data={sectionId:'mealprep-source',sourceMonth:month,sourceImage,updatedAt:serverTimestamp()};
+  if(existing)await updateDoc(doc(ref.extra,existing.id),data);
+  else await addDoc(ref.extra,{...data,createdAt:serverTimestamp()});
+ },
  saveMealSnack:async(date,morningSnack,afternoonSnack)=>{
   const existing=extraItems.find(x=>x.sectionId==='mealprep-snacks'&&x.snackDate===date);
   if(!morningSnack&&!afternoonSnack){if(existing)await deleteDoc(doc(ref.extra,existing.id));return}
