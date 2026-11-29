@@ -1,12 +1,20 @@
 // Family calendar, using the existing protected extra_items Firestore collection.
 // Google Calendar is not required. Calendar events never enter the checklist UI.
-import {getApp,getApps} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {initializeApp,getApp,getApps} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const $=id=>document.getElementById(id);
-const app=getApps().length?getApp():null;
-if(!app)throw Error('Firebase 앱 초기화를 찾을 수 없어요.');
+// ES modules can execute in a different order; initialize the shared app if needed.
+const firebaseConfig={
+ apiKey:'AIzaSyBwRRz10GHy5qgsveVqiclMC8-tlo3KiqQ',
+ authDomain:'ye-kim-family.firebaseapp.com',
+ projectId:'ye-kim-family',
+ storageBucket:'ye-kim-family.firebasestorage.app',
+ messagingSenderId:'746429730941',
+ appId:'1:746429730941:web:8ed507c003bd43db65e114'
+};
+const app=getApps().length?getApp():initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getFirestore(app);
 const eventsRef=collection(db,'family_shared','main','extra_items');
 const owners={hae:{name:'해찬',color:'#df91a7'},mom:{name:'규연',color:'#a68ac7'},jun:{name:'준휘',color:'#7da3d6'},family:{name:'가족',color:'#73b79a'}};
