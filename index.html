@@ -135,6 +135,30 @@ body{font-size:16px;line-height:1.55}
 .meal-snack-form label{display:grid;gap:5px;font-size:13px;font-weight:750;color:#756580}
 .meal-snack-form input{width:100%;min-width:0;border:1px solid #e6dce9;border-radius:9px;padding:10px;background:white;font-size:16px}
 .meal-snack-actions{display:flex;justify-content:flex-end;gap:7px}
+
+/* Meal Prep: two aligned columns, lunch on left and snacks on right. */
+.meal-day{grid-template-columns:68px minmax(0,1fr)!important;gap:7px!important;padding:14px 2px!important}
+.meal-day .meal-day-head{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal}
+.meal-day .meal-date-label{font-size:11px;line-height:1.4}
+.meal-day .meal-lunch-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:8px;align-items:start;font-size:14px}
+.meal-lunch-column{min-width:0;overflow-wrap:anywhere;padding:6px 2px 2px}
+.meal-day .meal-snack-box{min-width:0;margin:0;padding:9px 8px;font-size:13px}
+.meal-day .meal-snack-line{grid-template-columns:1fr;gap:0;font-size:13px;line-height:1.5;margin-top:6px}
+.meal-day .meal-snack-title{font-size:13px;align-items:flex-start;flex-wrap:wrap}
+.meal-snack-line>span:nth-child(2){overflow-wrap:anywhere}
+.meal-day .meal-snack-edit{font-size:11px;line-height:1.25;padding:5px 7px}
+.meal-day .meal-protein{margin-top:11px}
+.meal-source-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.meal-source-controls .softbtn{font-size:13px;padding:9px 11px}
+.meal-source-input{max-width:100%;font-size:13px}
+.meal-source-message{font-size:12px;color:#806f86;line-height:1.5;width:100%;margin:0}
+.meal-source-modal{position:fixed;inset:0;z-index:999;background:#180d1dce;display:flex;align-items:center;justify-content:center;padding:18px}
+.meal-source-modal.hidden{display:none}
+.meal-source-view{width:min(100%,900px);max-height:95vh;display:flex;flex-direction:column;gap:9px;min-height:0}
+.meal-source-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-size:16px;font-weight:800}
+.meal-source-top button{background:#fff;color:#382c42;border:0;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:800}
+.meal-source-view img{max-width:100%;max-height:calc(95vh - 63px);object-fit:contain;background:white;border-radius:9px}
+@media(max-width:370px){.meal-day{grid-template-columns:58px minmax(0,1fr)!important;gap:5px!important}.meal-day .meal-lunch-info{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.meal-day .meal-snack-box{padding:7px 6px}}
 </style></head><body><main class="shell">
 <div class="top"><div id="liveClock" class="live-clock" role="timer" aria-label="현재 날짜와 시간"><span id="liveClockDate" class="live-clock-date"></span><span id="liveClockTime" class="live-clock-time"></span></div><span id="topStatus" class="status">연결 확인 중</span><button type="button" id="adminToggle" class="managebtn" aria-pressed="false">⚙ 관리 모드</button><button type="button" class="iconbtn" id="loginOpen" aria-label="로그인 및 계정" title="로그인 및 계정">👤</button></div>
 <header class="hero"><div class="sun">🌤️</div><div class="eyebrow">OUR FAMILY ROUTINE</div><h1>휘규찬 데일리</h1><p>(준)휘 · 규(연) · (해)찬</p></header>
@@ -558,7 +582,7 @@ function renderMealSnack(date,morning,afternoon){
  const box=document.createElement('div');box.className='meal-snack-box';
  const title=document.createElement('div');title.className='meal-snack-title';
  const heading=document.createElement('strong');heading.textContent='🍎 간식';title.append(heading);
- if(loggedIn){
+ if(admin&&loggedIn){
   const edit=document.createElement('button');edit.type='button';edit.className='meal-snack-edit';edit.textContent='✎ 입력·수정';
   edit.addEventListener('click',()=>{mealSnackEditorDate=mealSnackEditorDate===date?null:date;renderMealPrep()});
   title.append(edit);
@@ -570,7 +594,7 @@ function renderMealSnack(date,morning,afternoon){
   const val=document.createElement('span');val.textContent=value||'미등록';if(!value)val.className='meal-snack-empty';
   line.append(label,val);box.append(line);
  }
- if(loggedIn&&mealSnackEditorDate===date){
+ if(admin&&loggedIn&&mealSnackEditorDate===date){
   const form=document.createElement('form');form.className='meal-snack-form';
   const field=(name,value)=>{const label=document.createElement('label');label.textContent=name;const input=document.createElement('input');input.maxLength=180;input.value=value;label.append(input);form.append(label);return input};
   const am=field('오전 간식',morning),pm=field('오후 간식',afternoon);
@@ -591,7 +615,7 @@ function renderMealPrep(){
  const months=mealAvailableMonths();
  if(!months.includes(mealMonthSelected))mealMonthSelected=months[0]||'2026-11';
  monthSelect.replaceChildren();
- for(const month of months){const option=document.createElement('option');option.value=month;option.textContent=month.replace('-','년 ')+'월'+(window.daycareApprovedMeals?.[month]?' · 등록됨':' · 예시');monthSelect.append(option)}
+ for(const month of months){const option=document.createElement('option');option.value=month;option.textContent=Number(month.slice(5))+'월'+(months.some(other=>other!==month&&other.slice(5)===month.slice(5))?' ('+month.slice(0,4)+')':'');monthSelect.append(option)}
  monthSelect.value=mealMonthSelected;
  monthSelect.onchange=()=>{mealMonthSelected=monthSelect.value;mealMonthTouched=true;mealSelected=-1;renderMealPrep()};
  const approved=window.daycareApprovedMeals?.[mealMonthSelected];
@@ -614,12 +638,13 @@ function renderMealPrep(){
   const dateLabel=document.createElement('span');dateLabel.className='meal-date-label';dateLabel.textContent='('+Number(mealMonthSelected.slice(5))+'월 '+num+'일)';
   header.append(d,dateLabel);
   const content=document.createElement('div');content.className='meal-lunch-info';
+  const lunchBox=document.createElement('div');lunchBox.className='meal-lunch-column';
   const lunchLabel=document.createElement('div');lunchLabel.className='meal-lunch-label';lunchLabel.textContent='점심 주찬';
   const dishName=document.createElement('div');dishName.textContent=dish;
   const note=document.createElement('div');note.className='meal-protein';
   const proteinValue=document.createElement('strong');proteinValue.className='meal-protein-value';proteinValue.textContent=protein;note.append(proteinValue);
-  content.append(lunchLabel,dishName,note);
-  content.append(renderMealSnack(fullDate,morning,afternoon));
+  lunchBox.append(lunchLabel,dishName,note);
+  content.append(lunchBox,renderMealSnack(fullDate,morning,afternoon));
   row.append(header,content);body.append(row);
  }
  const stats=document.createElement('div');stats.className='meal-stats';
@@ -641,7 +666,7 @@ function renderMealPrep(){
 }
 
 function renderAll(){renderPreview();renderSchedule();renderChecks();renderReminders();renderExtras();renderMealPrep()}
-function setAdmin(on){admin=!!on&&loggedIn;if(!admin)toggleSectionEditor(false);document.body.classList.toggle('admin',admin);$('adminToggle').classList.toggle('active',admin);$('adminToggle').setAttribute('aria-pressed',String(admin));$('adminToggle').textContent=admin?'✓ 관리 완료':'⚙ 관리 모드';$('adminNotice').classList.toggle('hidden',!admin);renderAll()}
+function setAdmin(on){admin=!!on&&loggedIn;if(!admin){toggleSectionEditor(false);mealSnackEditorDate=null;}document.body.classList.toggle('admin',admin);$('adminToggle').classList.toggle('active',admin);$('adminToggle').setAttribute('aria-pressed',String(admin));$('adminToggle').textContent=admin?'✓ 관리 완료':'⚙ 관리 모드';$('adminNotice').classList.toggle('hidden',!admin);renderAll()}
 $('adminToggle').addEventListener('click',()=>{if(!loggedIn){$('loginModal').classList.add('show');return}setAdmin(!admin)});
 $('loginOpen').addEventListener('click',()=>{$('loginModal').classList.add('show');$('loginEmail').focus()});$('loginClose').addEventListener('click',()=>$('loginModal').classList.remove('show'));$('loginModal').addEventListener('click',e=>{if(e.target===$('loginModal'))$('loginModal').classList.remove('show')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('loginModal').classList.remove('show');toggleSectionEditor(false)}});
 document.querySelectorAll('.person').forEach(b=>b.addEventListener('click',()=>{selected=selected===b.dataset.person?null:b.dataset.person;document.querySelectorAll('.person').forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.person===selected)));renderSchedule()}));function switchView(full){fullView=full;localStorage.setItem('family-v3-full-view',JSON.stringify(full));renderSchedule();renderPreview()}$('compactView').addEventListener('click',()=>switchView(false));$('fullView').addEventListener('click',()=>switchView(true));
