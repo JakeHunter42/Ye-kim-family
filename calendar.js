@@ -20,7 +20,7 @@ const eventsRef=collection(db,'family_shared','main','extra_items');
 const owners={hae:{name:'해찬',color:'#df91a7'},mom:{name:'규연',color:'#a68ac7'},jun:{name:'준휘',color:'#7da3d6'},family:{name:'가족',color:'#73b79a'}};
 const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const now=new Date();
-const state={user:null,events:[],year:now.getFullYear(),month:now.getMonth(),selected:fmt(now),editing:null,busy:false,stop:null};
+const state={user:null,events:[],year:now.getFullYear(),month:now.getMonth(),selected:fmt(now),editing:null,busy:false,stop:null,filter:'all'};
 const validDay=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return false;const date=new Date(v+'T12:00:00');return !isNaN(date.getTime())&&fmt(date)===v};
 const validTime=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v||'');
 const form=$('familyCalendarForm');
@@ -79,7 +79,12 @@ function moveMonth(diff){
  state.selected=fmt(new Date(state.year,state.month,todayIsMonth?today.getDate():1));
  setEditor(false);render();
 }
-function eventsFor(day){return state.events.filter(e=>e.date<=day&&(e.endDate||e.date)>=day).sort((a,b)=>{
+function matchesFilter(event){
+ if(state.filter==='all')return true;
+ const members=eventOwners(event);
+ return members.includes(state.filter)||members.includes('family');
+}
+function eventsFor(day){return state.events.filter(e=>e.date<=day&&(e.endDate||e.date)>=day&&matchesFilter(e)).sort((a,b)=>{
  const ta=a.allDay?'':a.startTime||'99:99',tb=b.allDay?'':b.startTime||'99:99';
  return ta.localeCompare(tb)||String(a.title).localeCompare(String(b.title));
 })}
@@ -93,10 +98,14 @@ function drawGrid(){
  for(let k=0;k<first;k++){const empty=document.createElement('span');empty.className='family-cal-blank';grid.append(empty)}
  for(let d=1;d<=length;d++){
   const day=fmt(new Date(state.year,state.month,d)),items=eventsFor(day);
-  const b=document.createElement('button');b.type='button';b.className='family-cal-day'+(state.selected===day?' selected':'')+(day===today?' today':'');
+  const b=document.createElement('button');b.type='button';b.className='family-cal-day'+(items.length?' has-events':'')+(state.selected===day?' selected':'')+(day===today?' today':'');
   b.setAttribute('aria-label',day+' 일정 '+items.length+'개');
   b.setAttribute('aria-pressed',String(state.selected===day));
   const num=document.createElement('span');num.className='family-cal-daynum';num.textContent=String(d);b.append(num);
+  if(items.length){
+   const eventColors=[...new Set(items.flatMap(eventOwners).map(color))];
+   b.style.setProperty('--family-cal-highlight',eventColors[0]||'#987bc0');
+  }
   const dots=document.createElement('span');dots.className='family-cal-dots';
   const types=[...new Set(items.flatMap(eventOwners))];
   types.slice(0,4).forEach(owner=>{const dot=document.createElement('span');dot.style.background=color(owner);dot.className='family-cal-dot';dots.append(dot)});
@@ -139,9 +148,21 @@ function renderPreview(){
  preview.textContent='오늘 '+todayCount+'개 · 내일 '+tomorrowCount+'개 · 날짜를 눌러 일정 확인';
 }
 function render(){
+ for(const b of document.querySelectorAll('#familyCalendarFilters [data-cal-filter]')){
+  const active=b.dataset.calFilter===state.filter;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-pressed',String(active));
+ }
  drawGrid();renderDay();renderPreview();
  $('familyCalendarOpen').classList.toggle('hidden',!state.user||!$('familyCalendarEditor').classList.contains('hidden'));
 }
+$('familyCalendarFilters').addEventListener('click',event=>{
+ const b=event.target.closest('[data-cal-filter]');
+ if(!b)return;
+ const filter=b.dataset.calFilter;
+ if(!['all','hae','mom','jun'].includes(filter))return;
+ state.filter=filter;render();
+});
 $('familyCalendarPrev').addEventListener('click',()=>moveMonth(-1));
 $('familyCalendarNext').addEventListener('click',()=>moveMonth(1));
 $('familyCalendarToday').addEventListener('click',()=>selectDate(fmt(new Date())));
