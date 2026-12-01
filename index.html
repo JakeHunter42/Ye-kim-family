@@ -589,6 +589,7 @@ for(const week of legacyMealWeeks){
   if(snack){day[4]=snack[0];day[5]=snack[1]}
  }
 }
+const legacyDecemberDays=[{"date":"2026-12-01","mainDish":"돈육장조림","protein":"돼지고기","category":"m","lunch":"차조밥, 다시마무챗국, 돈육장조림, 연근깨소스무침, 배추김치","morningSnack":"소고기채소죽","afternoonSnack":"크루아상, 우유"},{"date":"2026-12-02","mainDish":"두부조림","protein":"두부","category":"t","lunch":"삼색나물비빔밥, 팽이장국, 두부조림, 깍두기","morningSnack":"사과","afternoonSnack":"찐감자, 우유"},{"date":"2026-12-03","mainDish":"생선까스&타르타르소스","protein":"생선","category":"f","lunch":"쌀밥, 우동국물, 생선까스&타르타르소스, 숙주나물, 깍두기","morningSnack":"씨리얼&우유","afternoonSnack":"수제비"},{"date":"2026-12-04","mainDish":"소고기배추찜","protein":"소고기","category":"m","lunch":"기장밥, 미역국, 소고기배추찜, 새콤오이무침, 깍두기","morningSnack":"딸기","afternoonSnack":"모닝빵, 우유"},{"date":"2026-12-07","mainDish":"돈육시래기찜","protein":"돼지고기","category":"m","lunch":"차조밥, 들깨버섯탕, 돈육시래기찜, 김자반, 깍두기","morningSnack":"잘게 자른 토마토, 치즈","afternoonSnack":"소고기채소주먹밥, 보리차"},{"date":"2026-12-08","mainDish":"닭살데리야끼조림","protein":"닭고기","category":"m","lunch":"기장밥, 콩나물국, 닭살데리야끼조림, 브로콜리숙회, 배추김치","morningSnack":"당근스프","afternoonSnack":"치즈빵, 우유"},{"date":"2026-12-09","mainDish":"너비아니구이","protein":"돼지고기·소고기","category":"m","lunch":"뿌리채소영양밥&양념장, 어묵국, 너비아니구이, 취나물무침, 배추김치","morningSnack":"귤","afternoonSnack":"찐단호박, 우유"},{"date":"2026-12-10","mainDish":"소고기얼갈이탕","protein":"소고기","category":"m","lunch":"흑미밥, 소고기얼갈이탕, 달걀찜, 애호박나물, 깍두기","morningSnack":"우유미숫가루","afternoonSnack":"칼국수"},{"date":"2026-12-11","mainDish":"들기름두부구이","protein":"두부","category":"t","lunch":"수수밥, 감자양팟국, 들기름두부구이, 시금치나물, 배추김치","morningSnack":"바나나","afternoonSnack":"찐고구마, 우유"},{"date":"2026-12-14","mainDish":"순살찜닭","protein":"닭고기","category":"m","lunch":"기장밥, 미역국, 순살찜닭, 콩나물무침, 배추김치","morningSnack":"당근스틱, 떠먹는요구르트","afternoonSnack":"해물부추전, 둥굴레차"},{"date":"2026-12-15","mainDish":"돈수육","protein":"돼지고기","category":"m","lunch":"수수밥, 근대된장국, 돈수육, 양배추쌈&저염쌈장, 깍두기","morningSnack":"영양닭죽","afternoonSnack":"호빵, 우유"},{"date":"2026-12-16","mainDish":"소고기하이라이스","protein":"소고기·새우","category":"m","lunch":"소고기하이라이스, 새우튀김, 과일샐러드, 배추김치, 마시는요구르트","morningSnack":"배","afternoonSnack":"찐고구마, 우유"},{"date":"2026-12-17","mainDish":"메추리알조림","protein":"메추리알","category":"t","lunch":"차조밥, 안매운육개장, 메추리알조림, 청경채나물, 깍두기","morningSnack":"씨리얼&우유","afternoonSnack":"잔치국수"},{"date":"2026-12-18","mainDish":"훈제오리채소구이","protein":"오리고기","category":"m","lunch":"흑미밥, 순두부백탕, 훈제오리채소구이, 잘게자른미역줄기볶음, 깍두기","morningSnack":"사과","afternoonSnack":"식빵, 우유"},{"date":"2026-12-21","mainDish":"돈사태찜","protein":"돼지고기","category":"m","lunch":"차조밥, 황탯국, 돈사태찜, 버섯나물, 배추김치","morningSnack":"귤, 치즈","afternoonSnack":"김가루우엉주먹밥, 옥수수차"},{"date":"2026-12-22","mainDish":"불어묵조림","protein":"어묵","category":"s","lunch":"흑미밥, 닭곰탕, 불어묵조림, 열무나물, 배추김치","morningSnack":"팥죽","afternoonSnack":"밤식빵, 우유"},{"date":"2026-12-23","mainDish":"소불고기","protein":"소고기","category":"m","lunch":"수수밥, 물만둣국, 소불고기, 무나물, 배추김치","morningSnack":"딸기","afternoonSnack":"삶은달걀, 우유"},{"date":"2026-12-24","mainDish":"미니햄빵&소스","protein":"햄","category":"m","lunch":"채소볶음밥, 미역국, 미니햄빵&소스, 코울슬로, 깍두기","morningSnack":"우유미숫가루","afternoonSnack":"토마토스파게티, 보리차"},{"date":"2026-12-28","mainDish":"애호박전","protein":"달걀","category":"t","lunch":"기장밥, 저염돈육김치찌개, 애호박전, 잔멸치볶음, 깍두기","morningSnack":"파프리카스틱, 떠먹는요구르트","afternoonSnack":"치즈핫도그, 둥굴레차"},{"date":"2026-12-29","mainDish":"오징어채소볶음","protein":"오징어","category":"s","lunch":"수수밥, 시금치된장국, 오징어채소볶음, 감자조림, 깍두기","morningSnack":"누룽지죽","afternoonSnack":"머핀, 우유"},{"date":"2026-12-30","mainDish":"달걀말이","protein":"달걀","category":"t","lunch":"쌀밥, 소고기미역국, 달걀말이, 김구이, 배추김치","morningSnack":"바나나","afternoonSnack":"찐고구마, 우유"},{"date":"2026-12-31","mainDish":"닭갈비","protein":"닭고기","category":"m","lunch":"차조밥, 아욱된장국, 닭갈비, 쌈무, 배추김치","morningSnack":"씨리얼&우유","afternoonSnack":"우동"}];
 function defaultMealWeek(){
  const today=new Date();
  const firstWeek=new Date(2026,10,2);
@@ -599,9 +600,9 @@ function defaultMealWeek(){
  if(todayStart>=lastWeek)return legacyMealWeeks.length-1;
  return Math.max(0,Math.min(legacyMealWeeks.length-1,Math.floor(daysSinceFirst/7)));
 }
-let mealSelected=defaultMealWeek();
+let mealSelected=-1;
 let mealSnackEditorDate=null;
-let mealMonthSelected='2026-11',mealMonthTouched=false;
+let mealMonthSelected=['2026-11','2026-12'].includes([new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,'0')].join('-'))?[new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,'0')].join('-'):'2026-12',mealMonthTouched=false;
 function autoWeekForMonth(month,weeks){
  const today=new Date();const nowMonth=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
  if(month!==nowMonth)return 0;
@@ -631,7 +632,7 @@ function buildApprovedWeeks(month,items){
 }
 function mealAvailableMonths(){
  const sources=extraItems.filter(x=>x.sectionId==='mealprep-source'&&typeof x.sourceMonth==='string').map(x=>x.sourceMonth);
- return [...new Set(['2026-11',...sources,...Object.keys(window.daycareApprovedMeals||{})].filter(x=>/^20\d\d-(0[1-9]|1[0-2])$/.test(x)))].sort().reverse();
+ return [...new Set(['2026-11','2026-12',...sources,...Object.keys(window.daycareApprovedMeals||{})].filter(x=>/^20\d\d-(0[1-9]|1[0-2])$/.test(x)))].sort().reverse();
 }
 window.addEventListener('daycare-meals-changed',()=>{
  const now=new Date(),month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -751,10 +752,10 @@ function renderMealPrep(){
  monthSelect.value=mealMonthSelected;
  monthSelect.onchange=()=>{mealMonthSelected=monthSelect.value;mealMonthTouched=true;mealSelected=-1;renderMealPrep()};
  const approved=window.daycareApprovedMeals?.[mealMonthSelected];
- const mealWeeks=approved?buildApprovedWeeks(mealMonthSelected,approved.days):mealMonthSelected==='2026-11'?legacyMealWeeks:[];
+ const mealWeeks=approved?buildApprovedWeeks(mealMonthSelected,approved.days):mealMonthSelected==='2026-12'?buildApprovedWeeks('2026-12',legacyDecemberDays):mealMonthSelected==='2026-11'?legacyMealWeeks:[];
  renderMealSourceControls();
  if(!mealWeeks.length){body.innerHTML='<p class="empty">등록된 점심 메뉴가 없어요. 어린이집 자료 관리에서 식단을 확인해 주세요.</p>';$('mealprepPreview').textContent='등록된 점심 메뉴가 없어요';return}
- if(mealSelected<0||mealSelected>=mealWeeks.length)mealSelected=approved?autoWeekForMonth(mealMonthSelected,mealWeeks):defaultMealWeek();
+ if(mealSelected<0||mealSelected>=mealWeeks.length)mealSelected=approved||mealMonthSelected==='2026-12'?autoWeekForMonth(mealMonthSelected,mealWeeks):defaultMealWeek();
  mealWeeks.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'주';b.className=i===mealSelected?'active':'';b.setAttribute('aria-pressed',String(i===mealSelected));b.addEventListener('click',()=>{mealSelected=i;renderMealPrep()});tabs.append(b)});
  const week=mealWeeks[mealSelected],heading=document.createElement('p');heading.style.fontWeight='800';heading.textContent=week.range+' 점심 주찬';body.append(heading);
  const counts={m:0,t:0,f:0,s:0,o:0};
